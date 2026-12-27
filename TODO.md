@@ -1,0 +1,506 @@
+# Laku — Development TODO
+
+v1.0 · 2026-12-27 · Repository root
+
+## 1. Current Focus
+
+- Active Phase: Phase 1A
+- Active Milestone: M01
+- Active Task: None
+- Next Recommended Task: LAKU-001
+- Pending Reviews: None
+- Blockers: None
+- Implementation Approval: Pending
+- Last Updated: 2026-12-27
+
+Planning is complete. Wait for Rei’s explicit implementation and task authorization. Start LAKU-001 in read-only Plan mode once authorized. This file grants no permission.
+
+**Reference key** — AG = AGENTS, UF = USER_FLOW, UI = PRD, F/J/K/L = DESIGN_SYSTEM, A/B/DEP/QA = ARCHITECTURE. Under §5, each task heading is its objective. Use the shared checks in §§2–3 plus the task’s Verify line.
+
+## 2. Task Conventions
+
+### Start and resume
+
+Read [AGENTS.md](AGENTS.md), Current Focus, the target heading, its direct dependencies and applicable shared criteria. Follow AG1–AG20. Reconcile progress with Git, source, tests and the last handover. Resolve conflicting evidence before resuming. Inspect only relevant design frames in read-only mode (AG21–AG29).
+
+- IDs are permanent. Search for `#### LAKU-xxx`. Assign the next unused number only to approved new work. Keep IDs when moving tasks. Never recycle them.
+- Each task has one testable outcome. The title states the objective. Split independent or risky changes with approval. Use Plan for inspection and Build for authorized edits. Default to one task. Verify each item in an explicitly approved batch and stop at its boundary.
+- All direct dependencies must be DONE. Use valid IDs and avoid cycles. Routine waiting stays TODO. Follow Rei’s instructions, current authorization, blockers, weekly target and milestone, then select ready tasks by priority and listed order. Recommend the next task and wait.
+- P0 = critical build, runtime or demo blocker. P1 = primary demo work. P2 = required supporting work. P3 = optional polish. Priority never waives prerequisites or acceptance criteria.
+
+### Status and evidence
+
+| Status | Use when |
+|---|---|
+| TODO | Work has not started. |
+| IN_PROGRESS | Authorized work is underway, including fixes after review. |
+| PENDING_REVIEW | Implementation awaits mandatory checks or review. |
+| BLOCKED | A concrete impediment prevents progress. Record the cause and next action. |
+| DONE | The definition of done below is satisfied. |
+
+Update the task and Current Focus together on meaningful changes, including blockers, pending checks, next action, phase approval and date. Task entries hold the detailed record. In read-only mode report proposed updates, then reconcile them in the next authorized write before starting dependent work. Record phase approval only when explicit. Task or batch approval still applies.
+
+Add 1–3 lines of **Evidence** with actual results and reviewed frame IDs where relevant. Use **Pending Review**, **Blocker** and **Next Action** only as needed. Include skipped checks and reasons. Distinguish pre-existing issues from regressions. Keep logs and secrets out. Report in Indonesian per AG54–AG60. Provide the English handover in chat when AG57 applies.
+
+### Definition of done
+
+Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each Verify line adds task-specific checks to QA15. Confirm the objective, acceptance criteria, scope, design, architecture, applicable product rules and accessibility. Require successful mandatory checks, no new analyzer issues, unresolved in-scope regressions, crashes or overflow in tested scenarios. Resolve deviations or obtain approval. Record evidence before DONE. Direct completion is allowed when no review remains.
+
+- For changed Dart files, format only affected files, run `flutter analyze` and `flutter test`. For dependency changes run `flutter pub get` and review the lockfile. Run relevant integration scenarios as they become available. Build a debug APK at milestone boundaries and for major or platform changes.
+- For UI, apply QA11–QA14 and the shared criteria below. A pending required device check means PENDING_REVIEW. A milestone closes when all listed tasks are DONE and its exit criteria pass.
+- Follow AG38–AG46. Include relevant progress in the authorized atomic commit after verification. No automatic commit while mandatory checks are pending. Push, PR and merge require explicit permission.
+- Fix in-scope issues and retest affected consumers. Ask before adding tasks, changing dependencies, priorities, scope, specs or packages. Preserve completion history for later revisions. Use this file and Git without extra tracking files.
+
+## 3. Phase 1 Scope
+
+**Week-one target · Phase 1A.** Reproduce 30 screen frames and two password recovery panels in Android Flutter. Use Material 3 light, Indonesian copy, static sample data, scrolling and a debug gallery. The target describes scope, without a delivery estimate. Lecturer review is pending.
+
+**Deferred.** Product navigation, validation, app state management, interactive map gestures, scoring, timers, progress rules and repositories belong to later phases. Defer go_router and flutter_riverpod until needed. Exclude backend, persistence, real authentication, admin tools, push delivery and certificate issuance. No new destinations or redesigns.
+
+### Shared UI acceptance criteria
+
+- Frame numbers refer to [SCREEN_SPEC.md](docs/SCREEN_SPEC.md) and FigCraft page 1, “Laku / Android • Material 3”, in `tes Laku design system.figcraft`. Use [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) for approved adjustments, tokens and layout. UF references point to [USER_FLOW.md](docs/USER_FLOW.md). See [PRD.md](docs/PRD.md) §§2, 4–6 for product intent. Limit work to the current phase.
+- Render native Flutter widgets with approved assets. Reuse matching components and consistent sample content. Preserve Indonesian labels and visual states. Keep product actions inert. Do not replace layouts with screenshots or invent assets.
+- Register each screen, variant and overlay independently in the gallery under its category with name and frame ID. Use shared widgets for related variants. A component reference does not add another gallery entry.
+- Compare with FigCraft at 390 × 844 where applicable. Record deviations. Test relevant widths, text wrapping, scrolling, keyboard, contrast, insets and 48 × 48 dp touch targets. Preserve system UI. Show only the specified navigation chrome.
+
+## 4. Milestone Overview
+
+| ID | Required tasks | Frames | Demo goal |
+|---|---|---:|---|
+| M01 | LAKU-001–LAKU-004 | 0 | Launch the debug gallery with a theme sample. |
+| M02 | LAKU-005–LAKU-008 | 4 | Inspect Login, Register and both recovery panels. |
+| M03 | LAKU-009–LAKU-014 | 5 | Inspect each of the five main destinations from the gallery. |
+| M04 | LAKU-015–LAKU-019 | 5 | Inspect Jaringan, its map, node panel and two reading states. |
+| M05 | LAKU-020–LAKU-023 | 4 | Compare the original response, submission, discussion and revision. |
+| M06 | LAKU-024–LAKU-029 | 7 | Show a quiz, both outcomes, explanation and completion. |
+| M07 | LAKU-030–LAKU-031 | 2 | Compare the completed roadmap and available challenge with the locked project. |
+| M08 | LAKU-032–LAKU-035 | 5 | Inspect the exam, static timer and outcomes. |
+| M09 | LAKU-036–LAKU-040 | 0 | Demonstrate all 32 previews on the POCO M7 Pro. |
+
+## 5. Implementation Tasks
+
+### M01 — Foundation & Design System
+
+**Exit criteria** — Both entry points build. Review the sample on device and confirm gallery isolation.
+
+#### LAKU-001 — Verify Project Baseline
+
+- Status: TODO
+- Priority: P1
+- Depends on: None
+- References: AG12–AG15, DEP8
+- Accept: Report actual Git branch, HEAD, changes, SDKs, starter structure, pubspec, seven project documents and access to frame 7916 and design masters.
+- Verify: Plan only. Inspect status, both diffs, untracked files and versions. Report blockers without editing, installing or branching.
+
+#### LAKU-002 — Configure Flutter UI Foundation
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-001
+- References: B4–B5, DEP3–DEP5
+- Accept: Replace the counter with a minimal Material 3 light root in lib/main.dart and lib/app/app.dart. Keep the starter test aligned. No router or extra packages.
+- Verify: Launch the normal entry point and smoke-test the root.
+
+#### LAKU-003 — Implement Core Design System
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-002
+- References: B2, F1–F10, J1–J5, K1–K7, L1–L7
+- Accept: Centralize required colors, typography, spacing, sizes, radii and elevation. Apply the theme, check Figtree 400/600/700 licensing and follow F9 for local fonts or fallback and defer unused components.
+- Verify: Compare representative token values with masters and test inherited styles.
+
+#### LAKU-004 — Implement Development Preview Gallery
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-003
+- References: AG21–AG29, QA11–QA15
+- Accept: Use lib/main_preview.dart with a debug-only registry under lib/dev/preview/. Group by category, show names and IDs, support full-screen inspection and gallery return outside product UI. Start with a theme sample.
+- Verify: Run flutter run -t lib/main_preview.dart and the normal target separately. Verify return, debug isolation and both builds.
+
+### M02 — Authentication UI
+
+**Exit criteria** — All four previews fit short screens and preserve panel backgrounds.
+
+#### LAKU-005 — Build Authentication UI Components
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-004
+- References: K1–K7, L5, B5 · Component sources: 7916, 7945
+- Accept: Share matching field, password, button and header styles. Keep auth-only widgets local. Render required states without form rules.
+- Verify: Widget-test layout, focus appearance and touch targets.
+
+#### LAKU-006 — Render Login
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-005
+- References: UF-01, L5 · FigCraft: 7916
+- Accept: Show identity, email, password, Masuk, Daftar and recovery affordances. Preserve all verified elements.
+- Verify: Compare spacing and keyboard clearance on a short screen.
+
+#### LAKU-007 — Render Register
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-005
+- References: UF-01, L5 · FigCraft: 7945
+- Accept: Show full name, email, password, confirmation, visibility icons, eight-character guidance and both account actions.
+- Verify: Check the last field and action remain reachable with the keyboard.
+
+#### LAKU-008 — Preview Password Recovery Panels
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-006
+- References: UF-01, L5 · FigCraft: 8442, 8450
+- Accept: Show request and check-email panels independently over Login with the reference backdrop. Respect available space. No email dispatch.
+- Verify: Compare 358 × 288 and 358 × 220 reference panels. Check insets and inaccessible background controls.
+
+### M03 — Main Screens UI
+
+**Exit criteria** — Each preview shows the right active tab and reachable final content.
+
+#### LAKU-009 — Build Main Layout & Navigation UI
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-004
+- References: UF-02, L1–L3, L6 · Component sources: 7974, 3849, 8473, 8522, 8568
+- Accept: Share scaffold, padding and insets. Set Beranda, Roadmap, Forum, Proyek or Profil active by parameter. Show one adaptive bar or rail without routing.
+- Verify: Preview all five selections around 600 dp. Check order and content clearance.
+
+#### LAKU-010 — Render Home V2
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-009
+- References: UF-02, L6 · FigCraft: 7974
+- Accept: Show greeting, notification, profile image, Lanjut Belajar with Alamat IP at 20%, five categories and Beranda active.
+- Verify: Compare card hierarchy and category wrapping with V2.
+
+#### LAKU-011 — Render Explore
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-009
+- References: UF-02, L1 · FigCraft: 3849
+- Accept: Show search, filters, categories and Tes Minat Bakat. Apply approved Roadmap navigation chrome despite its absence in the frame. Omit unconfirmed tabs.
+- Verify: Scroll to the final action and check clearance above the bar.
+
+#### LAKU-012 — Render Forum Home
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-009
+- References: UF-07, L6 · FigCraft: 8473
+- Accept: Show Diskusi Umum, search, six filters, threads, save, support, comments and add control. Keep Forum active.
+- Verify: Check two filter rows where space permits and final thread clearance below the floating button.
+
+#### LAKU-013 — Render Locked Project Home
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-009
+- References: UF-05, L6 · FigCraft: 8522
+- Accept: Show Tantangan and Proyek Saya. Lock Simulasi Jaringan Lab Kampus with “Selesaikan seluruh kompetensi Jaringan.” Keep Proyek active.
+- Verify: Check lock cues, message wrapping and final card visibility.
+
+#### LAKU-014 — Render Profile Home
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-009
+- References: UF-08, L6 · FigCraft: 8568
+- Accept: Show identity, statistics, Edit Profil, Karier Saya and Pembelajaran with all verified menu items. Keep Profil active.
+- Verify: Check long labels and scroll to the last menu item.
+
+### M04 — Roadmap & Learning Materials UI
+
+**Exit criteria** — Native nodes, connectors, panel and both material variants match the references.
+
+#### LAKU-015 — Render Roadmap Overview
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-004
+- References: UF-03, L6 · FigCraft: 3852
+- Accept: Show Jaringan level, duration, modules, skills, prerequisites, certificate conditions and Lanjut Belajar without main navigation.
+- Verify: Inspect hierarchy and reach the final action by scrolling.
+
+#### LAKU-016 — Build Roadmap Visual Components
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-004
+- References: DEP6–DEP7, L7 · Component sources: 3855
+- Accept: Render reusable nodes and verified states for locked, available, in-progress and completed competencies. Separate connector drawing from labels and controls.
+- Verify: Inspect each state, label contrast and solid sequence versus dashed prerequisite lines.
+
+#### LAKU-017 — Render Static Roadmap Canvas
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-009, LAKU-016
+- References: DEP6–DEP7, L7 · FigCraft: 3855
+- Accept: Use Stack, Positioned and CustomPainter with map-space coordinates separate from node content and paths. Keep Roadmap active and gestures deferred.
+- Verify: Compare initial viewport, connector endpoints and clipping. Optional gallery-only full map if source is complete.
+
+#### LAKU-018 — Preview Competency Node Detail
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-017
+- References: UF-03, L7 · FigCraft: 3858
+- Accept: Show Alamat IP over the reused map with status, objective, prerequisites, duration, counts, close and continue controls.
+- Verify: Check backdrop, blocked background and single bottom inset.
+
+#### LAKU-019 — Render Learning Material Variants
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-004
+- References: UF-03, L4, control 5267 · FigCraft: 3861, 3864
+- Accept: Share one scrolling article layout. Show 60% with Mulai Kuis disabled and 80% with 5265 disabled and 5267 labeled Mulai Uji Pemahaman. Keep completion independent of read percentage.
+- Verify: Inspect both previews, article end and action reachability without fixed article height.
+
+### M05 — Understanding & Discussion UI
+
+**Exit criteria** — The original answer remains consistent across four independent previews.
+
+#### LAKU-020 — Render Understanding Answer
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-004
+- References: UF-04, L5 · FigCraft: 6289
+- Accept: Show the IP conflict question, guidance, editor, draft indicator, static count, question minimum and Kirim Jawaban. No scoring.
+- Verify: Check long prompt wrapping and editor clearance.
+
+#### LAKU-021 — Render Submitted Answer
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-020
+- References: UF-04, L6 · FigCraft: 6430
+- Accept: Show confirmation, example timestamp, original response, Lihat Diskusi and Lanjut Belajar.
+- Verify: Compare the response with the shared sample and check action wrapping.
+
+#### LAKU-022 — Render Understanding Discussion
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-021
+- References: UF-04, L6 · FigCraft: 6471
+- Accept: Show prompt, Jawaban Saya, participant replies, support, comments, Tambahkan Revisi and continue. Keep this separate from general Forum.
+- Verify: Check original answer consistency and reach the final reply.
+
+#### LAKU-023 — Render Reflection Revision
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-020, LAKU-021
+- References: UF-04, L5 · FigCraft: 6512
+- Accept: Preserve the read-only original beside a separate Pemahaman Baru editor, count, save and cancel actions.
+- Verify: Check original content and editor fit with enlarged text. No persistence.
+
+### M06 — Quiz & Competency Completion UI
+
+**Exit criteria** — Only the passed result offers an explanation. All seven frames open independently.
+
+#### LAKU-024 — Render Quiz Introduction
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-004
+- References: UF-04, L6 · FigCraft: 5878
+- Accept: Show instructions, threshold 80, start and study-again actions.
+- Verify: Check threshold and visual state of control 5944.
+
+#### LAKU-025 — Render Quiz Question
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-004
+- References: UF-04, L4 · FigCraft: 3867
+- Accept: Show question number, progress, prompt, choices, sample selection and question controls. Keep matching parts reusable.
+- Verify: Check choice wrapping and move controls into scroll flow when space is tight.
+
+#### LAKU-026 — Render Quiz Review
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-025
+- References: UF-04, L4 · FigCraft: 5950
+- Accept: Show review rows, answer indicators, return and submit controls using consistent choices.
+- Verify: Compare selections with the question sample and inspect list end.
+
+#### LAKU-027 — Render Quiz Result Variants
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-004
+- References: UF-04, L6 · FigCraft: 6072, 6118
+- Accept: Share the result layout. Show completion and explanation access on pass. Show a below-80 score, study advice and retry on failure.
+- Verify: Open both states and confirm failure has no explanation access.
+
+#### LAKU-028 — Render Answer Explanation
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-025
+- References: UF-04, L4 · FigCraft: 6174
+- Accept: Show prompt, user choice, correct answer, reasoning and material access in a standalone preview.
+- Verify: Check option cues beyond color and long explanation wrapping.
+
+#### LAKU-029 — Render Competency Completion
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-004
+- References: UF-04, L6 · FigCraft: 6553
+- Accept: Show one completed competency, its activity list and continue or return controls. No mentor approval or progress mutation.
+- Verify: Check completed items against the source and verify no automatic unlock.
+
+### M07 — Roadmap Completion & Project UI
+
+**Exit criteria** — Both project states remain available. Completion alone grants no certificate.
+
+#### LAKU-030 — Render Roadmap Completion
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-017
+- References: UF-05, K4 · FigCraft: 7560
+- Accept: Show all required competencies complete and the project action available. Keep exam and certification conditional. Reuse matching map elements.
+- Verify: Inspect completion cues and ensure no automatic exam pass or certificate.
+
+#### LAKU-031 — Render Available Project Challenge
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-013
+- References: UF-05, L6 · FigCraft: 8814
+- Accept: Reuse Project Home with a checkmark and Mulai Proyek. Preserve the locked preview separately.
+- Verify: Compare both variants with Proyek active and no invented submission screen.
+
+### M08 — Final Exam UI
+
+**Exit criteria** — Five exam previews show no answer explanation or live countdown.
+
+#### LAKU-032 — Render Final Exam Introduction
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-024
+- References: UF-06, L6 · FigCraft: 6607
+- Accept: Show preparation, conditions and start action exactly as designed. Share matching introduction components.
+- Verify: Compare exam-specific content and confirm no live eligibility checks.
+
+#### LAKU-033 — Render Final Exam Question
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-025
+- References: UF-06, L4 · FigCraft: 6677
+- Accept: Reuse matching question elements. Show remaining time, number, progress, choices, exit and review controls.
+- Verify: Ensure the static timer remains visible with large text and control 6691 is inert.
+
+#### LAKU-034 — Render Final Exam Review
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-026, LAKU-033
+- References: UF-06, L4 · FigCraft: 6730
+- Accept: Display final selections, indicators, return and submit using matching review elements.
+- Verify: Compare with the exam question sample and check the final row.
+
+#### LAKU-035 — Render Final Exam Result Variants
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-027
+- References: UF-06, L6 · FigCraft: 6936, 6997
+- Accept: Show certificate confirmation on pass and score, threshold 80, competency advice and retry on failure. No issuance or new destination.
+- Verify: Inspect both results. Neither offers answer explanations.
+
+### M09 — Visual Review & UI Verification
+
+**Exit criteria** — All 40 tasks pass. Resolve Critical and Major findings, fix or obtain approval for Minor deviations and obtain Rei’s internal demo acceptance.
+
+#### LAKU-036 — Audit Screen Coverage & Previews
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-007, LAKU-008, LAKU-010, LAKU-011, LAKU-012, LAKU-014, LAKU-015, LAKU-018, LAKU-019, LAKU-022, LAKU-023, LAKU-028, LAKU-029, LAKU-030, LAKU-031, LAKU-032, LAKU-034, LAKU-035
+- References: AG14, AG21–AG29
+- Accept: Reconcile all 32 unique frame IDs with registry entries and actual widgets. Exclude helpers and optional views from counts.
+- Verify: Start in Plan. Check all 30 screens and two panels for missing, duplicate, broken, invented or screenshot-only implementations.
+
+#### LAKU-037 — Review Visual Fidelity
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-036
+- References: QA11, AG21–AG29
+- Accept: Compare every preview with its source and approved overrides. Inspect hierarchy, copy, tokens, geometry, assets and states.
+- Verify: Report AG28 visual status, frame ID, evidence and impact. Critical = broken or missing primary content. Major = substantial mismatch. Minor = small local deviation. Recheck fixes.
+
+#### LAKU-038 — Verify Responsive Layout & Accessibility
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-036
+- References: QA12–QA14, L1–L7
+- Accept: Check overflow, contrast, non-color cues, target sizes, keyboard, scrolling and insets across representative layouts.
+- Verify: Use risk-based widget tests at 320/360/390/412/600/840 dp and text scales 1/1.3/1.5/2. Record coverage, omissions and reasons.
+
+#### LAKU-039 — Verify Code Quality & Both Builds
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-037, LAKU-038
+- References: AG30–AG46, QA15
+- Accept: Review reuse, imports, folder ownership, tokens and dependencies. Remove starter remnants within scope. Confirm no premature behavior or preview leakage.
+- Verify: Run flutter analyze, flutter test, flutter build apk --debug and flutter build apk --debug -t lib/main_preview.dart. Save the normal APK before building the preview to avoid overwriting it.
+
+#### LAKU-040 — Verify Physical Device & Demo Readiness
+
+- Status: TODO
+- Priority: P1
+- Depends on: LAKU-039
+- References: AG50–AG53, QA13
+- Accept: Prepare Laku-UI-Preview.apk from the verified debug preview build. Launch it on POCO M7 Pro, inspect all categories and return from every preview.
+- Verify: Record device evidence, scrolling, keyboard, system bars, crashes and overflow. Verify at least one other width. Keep pending until Rei accepts the internal demo.
+
+## 6. Future Backlog
+
+Planning only. After the internal demo, review lecturer feedback with Rei. Identify affected frames, obtain design and scope approval, synchronize specs, schedule approved changes and rerun affected checks. Review readiness and obtain explicit permission at each phase transition. Defer task IDs, estimates and detailed dependencies until planning begins.
+
+### Phase 1B — Navigation & Interaction
+
+| ID | Milestone | Scope |
+|---|---|---|
+| M10 | Routing & Main Navigation | go_router, named routes, five indexed branches, adaptive tabs, back behavior and scroll restoration. |
+| M11 | Authentication Interaction | Login, registration, local validation, visibility, focus and recovery panels. |
+| M12 | Interactive Roadmap & Learning Navigation | Pan, zoom, reset, focus, node panels, material and response navigation. |
+| M13 | Assessment & Project Navigation | Choices, review, example outcomes, discussion, revisions and verified destinations. |
+
+### Phase 1C — Local Simulation & Testing
+
+| ID | Milestone | Scope |
+|---|---|---|
+| M14 | Local Data & Authentication Simulation | Riverpod, immutable models, fixtures, fake repositories, in-memory sessions and guards. |
+| M15 | Learning Progress & Prerequisites | Unlock rules, material completion and synchronized Home and roadmap progress. |
+| M16 | Quiz & Understanding Simulation | Answer validation, drafts, discussion, scoring, retries and completion. |
+| M17 | Project & Final Exam Simulation | Mock approval, email eligibility, exam timer, scoring and completion scenarios. |
+| M18 | Integration Testing & Demo Readiness | IT-01–IT-08, regression, errors, consistency, performance and device review. |
+
+### Later phases
+
+- Phase 2 — Backend Foundation. Validate candidates through proofs of concept before stack selection.
+- Phase 3 — System Integration. Connect approved services through repository contracts.
+- Phase 4 — Production Readiness. Review security, performance, testing and release preparation.
