@@ -1,12 +1,12 @@
 # Laku — Development TODO
 
-v1.0 · 2026-12-27 · Repository root
+v1.1 · 2026-12-27 · Documentation Root
 
 ## 1. Current Focus
 
 - Active Phase: Phase 1A
 - Active Milestone: M01
-- Active Task: None
+- Active Tasks: None
 - Next Recommended Task: LAKU-001
 - Pending Reviews: None
 - Blockers: None
@@ -15,17 +15,23 @@ v1.0 · 2026-12-27 · Repository root
 
 Planning is complete. Wait for Rei’s explicit implementation and task authorization. Start LAKU-001 in read-only Plan mode once authorized. This file grants no permission.
 
+The coordinator assigns tasks and maintains this summary. Rei coordinates until a permanent project manager is assigned. For concurrent assignments, list one row per active task under Active Tasks: `Task ID | Assignee | Status`. Each §5 task entry is authoritative for its status and evidence.
+
 **Reference key** — AG = AGENTS, UF = USER_FLOW, UI = PRD, F/J/K/L = DESIGN_SYSTEM, A/B/DEP/QA = ARCHITECTURE. Under §5, each task heading is its objective. Use the shared checks in §§2–3 plus the task’s Verify line.
 
 ## 2. Task Conventions
 
 ### Start and resume
 
-Read [AGENTS.md](AGENTS.md), Current Focus, the target heading, its direct dependencies and applicable shared criteria. Follow AG1–AG20. Reconcile progress with Git, source, tests and the last handover. Resolve conflicting evidence before resuming. Inspect only relevant design frames in read-only mode (AG21–AG29).
+Use the loaded authoritative [AGENTS.md](AGENTS.md) while current (AG1–AG20). Resolve Flutter paths from Application Root and project documents from Documentation Root (AG7). Check relevant worktree branches, HEADs, local changes and documentation sync (AG43). Report remote sync as unverified without current evidence.
+
+Read Current Focus, the assigned task, its direct dependencies and applicable criteria. Open only relevant specification headings. Reconcile progress with Git, source, tests and the last handover. Resolve conflicting evidence before resuming. Inspect only relevant design frames in read-only mode (AG21–AG29).
 
 - IDs are permanent. Search for `#### LAKU-xxx`. Assign the next unused number only to approved new work. Keep IDs when moving tasks. Never recycle them.
-- Each task has one testable outcome. The title states the objective. Split independent or risky changes with approval. Use Plan for inspection and Build for authorized edits. Default to one task. Verify each item in an explicitly approved batch and stop at its boundary.
-- All direct dependencies must be DONE. Use valid IDs and avoid cycles. Routine waiting stays TODO. Follow Rei’s instructions, current authorization, blockers, weekly target and milestone, then select ready tasks by priority and listed order. Recommend the next task and wait.
+- Confirm explicit phase and task approval separately. Assignment alone grants no implementation permission. Use Plan for inspection and Build for authorized edits.
+- Keep one testable outcome per task. Split independent or risky changes with approval. Default to one task per agent or assignment. Independent authorized tasks may run in parallel. Batches require explicit approval. Verify each item before the next and stop at the approved boundary.
+- Before starting, confirm DONE and supporting evidence in every direct dependency’s entry. Use valid IDs and avoid cycles. Pause dependent work on blockers. Routine waiting stays TODO.
+- Follow Rei’s instructions, current authorization, blockers, weekly target and milestone, then select ready tasks by priority and listed order. Recommend the next task and wait.
 - P0 = critical build, runtime or demo blocker. P1 = primary demo work. P2 = required supporting work. P3 = optional polish. Priority never waives prerequisites or acceptance criteria.
 
 ### Status and evidence
@@ -38,9 +44,12 @@ Read [AGENTS.md](AGENTS.md), Current Focus, the target heading, its direct depen
 | BLOCKED | A concrete impediment prevents progress. Record the cause and next action. |
 | DONE | The definition of done below is satisfied. |
 
-Update the task and Current Focus together on meaningful changes, including blockers, pending checks, next action, phase approval and date. Task entries hold the detailed record. In read-only mode report proposed updates, then reconcile them in the next authorized write before starting dependent work. Record phase approval only when explicit. Task or batch approval still applies.
+- **Coordinator:** Set **Assignee** when allocating work, coordinate parallel tasks and resolve conflicting assignments. Only the coordinator updates Current Focus, including global reviews, blockers, next task and date. Record phase approval only when explicit.
+- **Assigned developer or authorized agent:** Update only your assigned entries. Record actual status and verification results. Add **Pending Review** for outstanding reviews or checks, **Blocker** for impediments and **Next Action** as needed. Preserve other contributors’ updates.
 
-Add 1–3 lines of **Evidence** with actual results and reviewed frame IDs where relevant. Use **Pending Review**, **Blocker** and **Next Action** only as needed. Include skipped checks and reasons. Distinguish pre-existing issues from regressions. Keep logs and secrets out. Report in Indonesian per AG54–AG60. Provide the English handover in chat when AG57 applies.
+Add fields only when needed. Keep **Evidence** to 1–3 lines of actual results and reviewed frame IDs where relevant. Include skipped checks and reasons. Distinguish pre-existing issues from regressions. Keep logs and secrets out.
+
+In read-only mode report proposed updates, then reconcile them in the next authorized write before starting dependent work. Report in Indonesian per AG54–AG60. Provide the English handover in chat when AG57 applies.
 
 ### Definition of done
 
@@ -48,7 +57,10 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 - For changed Dart files, format only affected files, run `flutter analyze` and `flutter test`. For dependency changes run `flutter pub get` and review the lockfile. Run relevant integration scenarios as they become available. Build a debug APK at milestone boundaries and for major or platform changes.
 - For UI, apply QA11–QA14 and the shared criteria below. A pending required device check means PENDING_REVIEW. A milestone closes when all listed tasks are DONE and its exit criteria pass.
-- Follow AG38–AG46. Include relevant progress in the authorized atomic commit after verification. No automatic commit while mandatory checks are pending. Push, PR and merge require explicit permission.
+- **Application:** Branch `feat/*` or `fix/*` from `develop` and target `develop` by PR. Leave application changes uncommitted until all mandatory application checks pass (AG38–AG46).
+- **Routine progress:** While application checks are pending, record the actual status (e.g. PENDING_REVIEW or BLOCKED). Do not mark the task DONE. Authorized progress may be committed separately on `docs` after ownership, synchronization and documentation checks (AG43, AG46, AG56). Never force-push progress.
+- **Reviewed documentation:** Obtain approval, use a temporary linked worktree on `docs-update/*` based on `docs` and target `docs` by PR (AG39, AG59).
+- Push, PR creation and merge each require explicit authorization in every workflow.
 - Fix in-scope issues and retest affected consumers. Ask before adding tasks, changing dependencies, priorities, scope, specs or packages. Preserve completion history for later revisions. Use this file and Git without extra tracking files.
 
 ## 3. Phase 1 Scope
@@ -89,9 +101,9 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 - Status: TODO
 - Priority: P1
 - Depends on: None
-- References: AG12–AG15, DEP8
-- Accept: Report actual Git branch, HEAD, changes, SDKs, starter structure, pubspec, seven project documents and access to frame 7916 and design masters.
-- Verify: Plan only. Inspect status, both diffs, untracked files and versions. Report blockers without editing, installing or branching.
+- References: AG7–AG8, AG12–AG15, AG43, AG45, DEP8
+- Accept: Confirm Application Root and authoritative Documentation Root. Report each worktree’s branch, HEAD and local changes, availability of all seven authoritative documents, Flutter and Dart SDK requirements and installed versions, starter app structure, `pubspec.yaml` and FigCraft MCP access to Login frame 7916 and relevant design masters.
+- Verify: Read-only Plan mode. Check registered worktrees, status, staged and unstaged diffs and untracked files in both roots. Inspect SDK versions and report blockers without editing, installing or branching.
 
 #### LAKU-002 — Configure Flutter UI Foundation
 
