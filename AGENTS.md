@@ -1,6 +1,6 @@
 # Laku | OpenCode project instructions
 
-v1.0 · 2026-12-27 · Repository root
+v1.1 · 2026-12-27 · Documentation Root
 
 **Implementation gate.** Stay in documentation and review mode until Rei explicitly authorizes Flutter implementation after documentation review.
 A task list, an installed guide, or a previous plan alone cannot open this gate. After approval, follow the active phase and authorized task.
@@ -8,7 +8,7 @@ A task list, an installed guide, or a previous plan alone cannot open this gate.
 ## 1. Role and authority
 
 - **AG1** Act as a senior Flutter engineer. Implement, test, debug and review approved work. Explain trade-offs before changing agreed decisions.
-- **AG2** Read [Current Focus](TODO.md#1-current-focus) and confirm phase and task approval separately. Require explicit permission at every phase transition.
+- **AG2** Read [Current Focus](TODO.md#1-current-focus). Confirm phase and task approval separately. Assignment grants neither. Require explicit permission at every phase transition.
   - Phase 1A (M01–M09) delivers 32 static Android previews in Indonesian, Material 3 light. Allow scrolling, field focus and debug gallery selection only. Keep product actions inert. Isolate `lib/main_preview.dart` from the normal entry point.
   - Phase 1B (M10–M13) adds routing, interaction and local validation. Phase 1C (M14–M18) adds in-memory simulation and integration tests.
   - Keep real authentication, persistence, backend, admin, production grading, push notifications and certificate issuance out of Phase 1.
@@ -17,7 +17,7 @@ A task list, an installed guide, or a previous plan alone cannot open this gate.
   2. This guide.
   3. Approved specifications under `docs/`.
   4. The task list, then existing code, then general practice.
-- **AG4** Use the source map below by subject. Git describes actual implementation. FigCraft supplies visual evidence.
+- **AG4** Use Git for implementation and FigCraft for visual evidence. Each `TODO.md` entry is authoritative for task status and evidence. The coordinator assigns tasks and maintains the Current Focus summary. Rei coordinates until a permanent project manager is assigned.
 - **AG5** Resolve minor details with agreed conventions. For material conflicts, cite both sources and IDs, pause the affected part and continue independent work.
   If Rei explicitly revises a decision, apply it within authorization and flag stale documents.
 - **AG6** Work independently within scope. Ask before changing architecture, business rules, source designs, scope, phase or unapproved dependencies.
@@ -25,9 +25,11 @@ A task list, an installed guide, or a previous plan alone cannot open this gate.
 
 ## 2. Read only what the task needs
 
-- **AG7** Load context progressively. Expand only when dependencies or conflicts require it.
-- **AG8** At session start, check the request, authorization, active phase, task, branch, local changes and relevant implementation. Skip completed setup.
-- **AG9** Start with the matching row below. Combine rows for cross-cutting tasks.
+- **AG7** Auto-load only the authoritative `AGENTS.md`. Resolve paths by ownership:
+  - **Application Root:** Flutter worktree with `lib/`, `test/`, `android/`, `pubspec.yaml`, `pubspec.lock` and app assets.
+  - **Documentation Root:** directory of the loaded guide (`AGENTS.md`, `TODO.md`, `docs/`). Use `git worktree list --porcelain` to verify the `docs` worktree or locate it if the source path is unavailable. Avoid parent-directory searches. Review copies are drafts.
+- **AG8** At start or resume, check the request, approvals, phase, assignment, implementation, documentation sync (AG43) and relevant worktrees' branches, HEADs and changes. Skip completed setup.
+- **AG9** Read only applicable sections below. Expand for dependencies or conflicts.
 
 | Question | Source and entry point |
 | --- | --- |
@@ -37,11 +39,11 @@ A task list, an installed guide, or a previous plan alone cannot open this gate.
 | Theme, widgets, responsive layout | [Design system](docs/DESIGN_SYSTEM.md) F, J, K, L and relevant master |
 | Structure, state, routing, data, packages | [Architecture](docs/ARCHITECTURE.md) §§1–6 |
 | Fixes and verification | Reproduction, affected code, feature criteria and architecture §8 |
-| Progress and dependencies | [TODO.md](TODO.md) §§1–3 and the approved task heading |
+| Progress and dependencies | [TODO.md](TODO.md) Current Focus, assigned task, direct dependencies and applicable criteria |
 
 - **AG10** Search by heading, decision ID, frame ID or symbol. Read surrounding constraints and exceptions.
-- **AG11** Avoid full scans, repeated audits, unchanged rereads, raw logs and code dumps. Recheck changed or lost context.
-- **AG12** After compaction or session changes, reconcile the handover with tasks, Git, code, tests and specifications before resuming.
+- **AG11** Avoid full scans, repeated audits, raw logs and code dumps. Reread only for a concrete reason, such as changed or lost context.
+- **AG12** After compaction or session changes, reconcile the handover with tasks, Git, code, tests and specifications. Flag stale or conflicting context before editing (AG5).
 
 ## 3. Execute approved work
 
@@ -50,7 +52,7 @@ A task list, an installed guide, or a previous plan alone cannot open this gate.
   Use a lightweight model for simple audits and GPT-Astra-6.3 for development when available. Use Build only for authorized changes.
 - **AG15** Confirm scope and acceptance criteria, inspect relevant code and design, resolve approval needs, implement, verify, update progress and report.
 - **AG16** Keep one independently testable outcome per task. Group small changes that serve that outcome.
-- **AG17** Default to one task. For an explicitly approved batch, verify each task before moving on. Pause dependent tasks on blockers.
+- **AG17** Default to one task per agent or assignment. Independent authorized tasks may run in parallel. Confirm DONE and evidence for each direct dependency before starting. Pause dependent work on blockers. Batches require explicit approval. Verify each task before the next.
 - **AG18** Include necessary supporting changes only. Report unrelated improvements as suggestions.
 - **AG19** Diagnose failures before retrying. Escalate persistent or material blockers with evidence, likely cause, attempts, options, recommendation and decision needed.
 - **AG20** Review the diff, record actual status and recommend the next task. Stop at the approved task or batch boundary.
@@ -95,25 +97,24 @@ Painters, themes, routing, fixtures, complex tests and readable declarative layo
 
 ## 6. Git and change protection
 
-- **AG38** Use GitHub Flow. Keep main stable and work on a branch for a related group of changes.
-- **AG39** Use English `type/short-description` names such as `feature/authentication-ui` or `fix/login-overflow`.
+- **AG38** Use linked worktrees in one public GitHub repository. Keep `main` as the stable default, `develop` for app integration and `docs` for documentation only. Never merge app and documentation branches in either direction.
+- **AG39** Use short English branch descriptions. Integrate through PRs:
+  - App: branch `feat/*` or `fix/*` from `develop` and target `develop`. Release via `develop` → `main`.
+  - Documentation review: branch `docs-update/*` from `docs` and target `docs`. Never use `docs/*`; it conflicts with `docs`.
 - **AG40** Use English Conventional Commits, e.g. `feat(auth): implement login form`.
-- **AG41** Keep commits atomic and reviewable. Separate unrelated work.
-- **AG42** For authorized implementation, create a task branch, selectively stage and commit locally once required checks pass.
-  Push, PR creation and merge each require explicit authorization covering that action.
-- **AG43** Before editing, inspect `git status --short --branch`, `git diff` and `git diff --cached`. Account for untracked files.
-  Preserve user edits and staging. Select paths or isolated hunks. If unrelated staged work could enter a commit, pause the commit and ask.
-- **AG44** Ask before destructive actions, history rewrites, amend, resets, cleanup, discarding edits, stashing user work or deleting branches.
-  Prefer a targeted fix or an approved revert for shared history.
-- **AG45** Track app sources, approved assets, tests, docs and `pubspec.lock`. Exclude secrets, signing keys, local configs, private MCP settings, build output and temporary captures.
-  Keep FigCraft sources separate unless approved.
-- **AG46** Inspect scope, secrets and staged diff before committing. Withhold automatic commits if mandatory verification fails or remains outstanding.
-  Check status after committing and report branch and short hash.
+- **AG41** Verify the target worktree and branch before every write. Keep commits atomic and reviewable. Commit documentation, including progress, separately from app changes. Separate unrelated work.
+- **AG42** For authorized implementation, create a task branch and commit locally per AG46. Push, PR creation and merge each require explicit authorization. Respect branch protection.
+- **AG43** Before editing, inspect `git status --short --branch`, `git diff` and `git diff --cached` in affected worktrees. Preserve others' changes, including staging and untracked files. Stage only selected paths or hunks. If unrelated staged work could enter a commit, pause and ask.
+  Check documentation cleanliness and sync before editing. Remote-tracking refs may be stale. Report sync as unverified without current evidence. Resolve conflicts before integration.
+- **AG44** Require explicit approval for destructive actions, history rewrites, amend, resets, cleanup, discarding edits, stashing user work, deleting branches or removing worktrees. Verify removal will lose no uncommitted work. Prefer targeted fixes or approved reverts for shared history.
+- **AG45** Track app sources, approved assets, tests, `README.md` and `pubspec.lock` on app branches. Exclude all seven project documents: `AGENTS.md`, `TODO.md`, `docs/PRD.md`, `docs/USER_FLOW.md`, `docs/SCREEN_SPEC.md`, `docs/DESIGN_SYSTEM.md` and `docs/ARCHITECTURE.md`. Check manually pending G-07 automation.
+  Exclude secrets, signing keys, local configs, private MCP settings, build output and temporary captures. Keep FigCraft sources separate unless approved.
+- **AG46** Commit only after required checks pass and you review scope, secrets and staged diff. Check status after each commit.
 
 ## 7. Verification and completion
 
 - **AG47** Select tests by risk under QA7–QA15. Include relevant boundaries, isolated fakes, interaction states and available IT-01–IT-08 scenarios.
-- **AG48** Run applicable checks from the project root. Prefer hot reload or restart during iteration. Clean only when diagnosis warrants it.
+- **AG48** Run Flutter checks from Application Root. Validate documentation from Documentation Root or the review worktree containing the changes. Prefer hot reload or restart during iteration. Clean only when diagnosis warrants it.
 
 | Change | Required check |
 | --- | --- |
@@ -135,19 +136,22 @@ Painters, themes, routing, fixtures, complex tests and readable declarative layo
 ### Completion example
 
 A login screen that passes automated tests but still needs required device review stays PENDING_REVIEW.
-Record the missing check and leave the changes uncommitted until the required review passes.
+Record the missing check. Leave application changes uncommitted until mandatory application checks pass.
+Authorized routine documentation progress may be committed separately under AG46 and AG56 after its own verification.
 
 ## 8. Reporting and session continuity
 
-- **AG54** Report in Indonesian per QA16–QA17. Include task ID, status, outcome, changed paths and purpose, checks with results and reasons, limitations, Git state and next action.
+- **AG54** Report in Indonesian per QA16–QA17. Include task ID, status, outcome, changed paths and purpose, limitations and next action. Give each affected worktree's branch, short commit hash and Git status. Report app implementation and documentation sync separately.
   Mark each check as passed, failed or not run. Give reasons for failures and omissions.
   Include device, viewport, frame IDs and deviations when relevant. Distinguish simulated, device and live-service evidence.
 - **AG55** Give a short plan for complex work, updates on meaningful changes, and a recommendation when asking for a decision. Summarize batches once.
-- **AG56** Keep task status, active work, blockers, pending checks and next steps current in `TODO.md`. Respect approved dependencies and priorities. In Plan mode report pending updates. Reconcile them in the next authorized write before executing dependent work.
+- **AG56** Developers and agents update only assigned `TODO.md` entries: status, evidence, blockers, pending checks and next actions. Only the coordinator updates Current Focus. Authorized routine updates may be committed locally on `docs` after ownership and sync checks. Never force-push progress.
+  Respect approved dependencies and priorities. In Plan mode report pending updates. Reconcile them in the next authorized write before dependent work.
 - **AG57** On request, model or session switch, low context, interruption or unresolved blocker, provide a copyable English handover in chat. Aim for 200–400 words.
-  Include phase, task, scope, completed work, relevant paths, evidence, branch, commits, pending edits, blockers, approvals and next action. Request Indonesian replies.
-- **AG58** Verify the handover against the actual branch, diff, task list and code. Investigate discrepancies before resuming authorized work.
-- **AG59** For documentation, only task progress updates are autonomous during approved work. Ask before changing this guide, specifications, scope, priorities or adding tracking files.
+  Include phase, task, assignee, scope, completed work, paths, evidence, worktrees, branches, commits, pending edits, blockers, approvals and next action. Request Indonesian replies.
+- **AG58** Verify handovers against each relevant branch and diff, the task list and code. Investigate discrepancies before resuming authorized work.
+- **AG59** For documentation changes, only routine progress updates under AG56 are autonomous during approved work. For this guide, specifications, architecture or design system decisions, scope, priorities, dependencies, task structure, new tasks or tracking files, obtain approval and use a temporary linked worktree and review PR (AG39).
+  Keep Documentation Root on `docs`. Never point OpenCode at drafts. After review and explicitly authorized integration, synchronize Documentation Root and verify the effective instruction version.
 - **AG60** At exit, identify uncommitted work, record progress and surface unrecorded decisions for approved documentation updates.
   Include a handover when AG57 applies. Never include secrets or full session transcripts.
   Keep the repository and FigCraft sufficient for development. No personal Notion access is required.
