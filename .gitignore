@@ -46,3 +46,12 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Laku internal development documentation
+/AGENTS.md
+/TODO.md
+/docs/PRD.md
+/docs/USER_FLOW.md
+/docs/SCREEN_SPEC.md
+/docs/DESIGN_SYSTEM.md
+/docs/ARCHITECTURE.md
