@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../core/theme/laku_theme.dart';
+
 class LakuApp extends StatelessWidget {
   const LakuApp({super.key});
 
@@ -8,7 +10,7 @@ class LakuApp extends StatelessWidget {
     return MaterialApp(
       title: 'Laku',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(useMaterial3: true, brightness: Brightness.light),
+      theme: LakuTheme.light,
       themeMode: ThemeMode.light,
       home: const Scaffold(body: Center(child: Text('Laku'))),
     );
