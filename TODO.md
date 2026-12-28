@@ -7,13 +7,13 @@ v1.1 · 2026-12-27 · Documentation Root
 - Active Phase: Phase 1A
 - Active Milestone: M01
 - Active Tasks: None
-- Next Recommended Task: LAKU-001
+- Next Recommended Task: LAKU-002
 - Pending Reviews: None
 - Blockers: None
-- Implementation Approval: Pending
-- Last Updated: 2026-12-27
+- Implementation Approval: Approved by Rei
+- Last Updated: 2026-12-28
 
-Planning is complete. Wait for Rei’s explicit implementation and task authorization. Start LAKU-001 in read-only Plan mode once authorized. This file grants no permission.
+Phase 1A and LAKU-001 are explicitly authorized by Rei. LAKU-001 is complete. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
 
 The coordinator assigns tasks and maintains this summary. Rei coordinates until a permanent project manager is assigned. For concurrent assignments, list one row per active task under Active Tasks: `Task ID | Assignee | Status`. Each §5 task entry is authoritative for its status and evidence.
 
@@ -98,12 +98,15 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-001 — Verify Project Baseline
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
 - Priority: P1
 - Depends on: None
 - References: AG7–AG8, AG12–AG15, AG43, AG45, DEP8
 - Accept: Confirm Application Root and authoritative Documentation Root. Report each worktree’s branch, HEAD and local changes, availability of all seven authoritative documents, Flutter and Dart SDK requirements and installed versions, starter app structure, `pubspec.yaml` and FigCraft MCP access to Login frame 7916 and relevant design masters.
 - Verify: Read-only Plan mode. Check registered worktrees, status, staged and unstaged diffs and untracked files in both roots. Inspect SDK versions and report blockers without editing, installing or branching.
+- Evidence: Baseline inspection found both worktrees clean and remote-synchronized: `develop` @ `febd49f` and `docs` @ `17dc9db`; all seven authoritative documents were available. Flutter 3.47.7 stable/Dart 3.13.5 met project constraints; NDK 28.2.13676358, starter structure, `pubspec.yaml` and lockfile were inspected.
+- Evidence: FigCraft Login 7916 (390×844) and component sets 774, 816, 903 and 952 were inspected. Analyze, test, build and runtime checks were intentionally skipped because they were outside this read-only baseline task.
 
 #### LAKU-002 — Configure Flutter UI Foundation
 
