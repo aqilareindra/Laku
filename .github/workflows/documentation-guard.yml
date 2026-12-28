@@ -1,0 +1,43 @@
+name: Documentation Guard
+
+'on':
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  documentation-guard:
+    name: Laku Documentation Guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Check merge-result tree for internal documentation
+        shell: python3 -I {0}
+        run: |
+          import os
+          import subprocess
+
+          forbidden = {
+              b"agents.md",
+              b"todo.md",
+              b"docs/prd.md",
+              b"docs/user_flow.md",
+              b"docs/screen_spec.md",
+              b"docs/design_system.md",
+              b"docs/architecture.md",
+          }
+          tree = subprocess.check_output([
+              "git", "ls-tree", "-r", "--full-tree", "--name-only", "-z",
+              os.environ["GITHUB_SHA"],
+          ])
+          violations = [path for path in tree.split(b"\0") if path.lower() in forbidden]
+          for path in violations:
+              print(f"::error::Forbidden documentation path: {path.decode('ascii')}")
+          if violations:
+              raise SystemExit(1)
