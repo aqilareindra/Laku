@@ -7,13 +7,13 @@ v1.1 · 2026-12-27 · Documentation Root
 - Active Phase: Phase 1A
 - Active Milestone: M01
 - Active Tasks: None
-- Next Recommended Task: LAKU-002
+- Next Recommended Task: LAKU-003
 - Pending Reviews: None
 - Blockers: None
 - Implementation Approval: Approved by Rei
 - Last Updated: 2026-12-28
 
-Phase 1A and LAKU-001 are explicitly authorized by Rei. LAKU-001 is complete. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
+Phase 1A and LAKU-001 are explicitly authorized by Rei. LAKU-001 and LAKU-002 are complete. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
 
 The coordinator assigns tasks and maintains this summary. Rei coordinates until a permanent project manager is assigned. For concurrent assignments, list one row per active task under Active Tasks: `Task ID | Assignee | Status`. Each §5 task entry is authoritative for its status and evidence.
 
@@ -110,12 +110,16 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-002 — Configure Flutter UI Foundation
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-001
 - References: B4–B5, DEP3–DEP5
 - Accept: Replace the counter with a minimal Material 3 light root in lib/main.dart and lib/app/app.dart. Keep the starter test aligned. No router or extra packages.
 - Verify: Launch the normal entry point and smoke-test the root.
+- Evidence: Minimal Material 3 light root implemented; starter counter removed, widget tests updated and no dependency changes. Dart format passed, `flutter analyze` clean, two widget tests passed.
+- Evidence: Normal entry point verified on POCO M7 Pro 5G; manual visual review and relevant accessibility checks passed, including 320 dp and 200% text scaling, with no observed crashes or overflow. Manual TalkBack was not performed.
+- Evidence: Application commit `8d8e52f` merged via PR #6 into `develop` @ `1e2111f`; Documentation Guard passed. Post-merge source integrity and synchronization verified.
 
 #### LAKU-003 — Implement Core Design System
 
