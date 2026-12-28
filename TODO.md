@@ -132,7 +132,7 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 - Verify: Compare representative token values with masters and test inherited styles.
 - Evidence: FigCraft 4/296, 11, 18, 25 and masters 763, 805, 866, 915, 1259, 1735, 1822 matched 38 Light source roles plus F1 `onError`, `onErrorContainer` and `inversePrimary`, 15 typography slots and 41 Scale tokens. Format and analyzer passed; all 12 tests passed, including inheritance, semantics, contrast and 32 width/scale combinations; debug APK built with all four assets byte-verified.
 - Evidence: Static Figtree 400/600/700 and OFL 1.1 matched googlefonts/figtree at `032dfa7fe219ef3a02890d6d3add84eacc9aebfe`; isolated raster checks on POCO M7 Pro 5G (Android 16) matched each TTF and differed from system fallback. Rei’s physical review on POCO M7 Pro 5G passed visual, background, centered label, readability and tap checks without unexpected interaction, clipping, overflow or crash.
-- Evidence: ADB denied `INJECT_EVENTS`; physical verification passed separately. Manual TalkBack was not tested. Application commit `c4fa9c8` on local `feat/core-design-system` from `1e2111f`; not pushed, merged or in a PR.
+- Evidence: ADB denied `INJECT_EVENTS`; physical verification passed separately. Manual TalkBack was not tested. Application commit `c4fa9c8` merged via PR #7 into `develop` as merge commit `a9b7d29` (parents `1e2111f` and `c4fa9c8`); required Laku Documentation Guard CI passed. Post-merge local `develop` matched `origin/develop`, and its tree verified against the approved PR head with no unexpected changes.
 
 #### LAKU-004 — Implement Development Preview Gallery
 
