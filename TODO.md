@@ -6,14 +6,14 @@ v1.1 · 2026-12-27 · Documentation Root
 
 - Active Phase: Phase 1A
 - Active Milestone: M01
-- Active Tasks: None
-- Next Recommended Task: LAKU-003
-- Pending Reviews: None
+- Active Tasks: LAKU-003 | Rei | PENDING_REVIEW
+- Next Recommended Task: Complete LAKU-003 device review
+- Pending Reviews: LAKU-003, manual POCO M7 Pro 5G check by Rei
 - Blockers: None
 - Implementation Approval: Approved by Rei
 - Last Updated: 2026-12-28
 
-Phase 1A and LAKU-001 are explicitly authorized by Rei. LAKU-001 and LAKU-002 are complete. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
+Rei explicitly authorized Phase 1A and LAKU-003. LAKU-001 and LAKU-002 are complete. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
 
 The coordinator assigns tasks and maintains this summary. Rei coordinates until a permanent project manager is assigned. For concurrent assignments, list one row per active task under Active Tasks: `Task ID | Assignee | Status`. Each §5 task entry is authoritative for its status and evidence.
 
@@ -123,12 +123,18 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-003 — Implement Core Design System
 
-- Status: TODO
+- Status: PENDING_REVIEW
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-002
 - References: B2, F1–F10, J1–J5, K1–K7, L1–L7
 - Accept: Centralize required colors, typography, spacing, sizes, radii and elevation. Apply the theme, check Figtree 400/600/700 licensing and follow F9 for local fonts or fallback and defer unused components.
 - Verify: Compare representative token values with masters and test inherited styles.
+- Evidence: FigCraft 4/296, 11, 18, 25 and masters 763, 805, 866, 915, 1259, 1735, 1822 matched the light theme, 15 text styles and 41 scale tokens. Format and analyze passed; all 12 tests passed, including inherited styles, semantics, contrast and 32 width/scale combinations.
+- Evidence: Verified static Figtree 400/600/700 and OFL 1.1 against googlefonts/figtree at `032dfa7fe219ef3a02890d6d3add84eacc9aebfe`. Isolated raster checks on POCO M7 Pro 5G (Android 16) matched each TTF and differed from system fallback.
+- Evidence: Debug APK built with all four assets byte-verified. Normal `lib/main.dart` launched on POCO (1080 × 2400, 450 dpi, 1× text); screenshot and Android semantics confirmed the centered, non-clickable Laku label and expected colors. Application changes remain uncommitted on `feat/core-design-system` from `1e2111f`.
+- Pending Review: AG48 manual device check. Android denied ADB tap injection. Manual TalkBack was not tested.
+- Next Action: Rei to confirm the label stays centered, readable and unchanged after a physical tap, with no clipping or crash. Review evidence and the staged application diff before committing.
 
 #### LAKU-004 — Implement Development Preview Gallery
 
