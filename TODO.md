@@ -5,15 +5,15 @@ v1.1 · 2026-12-27 · Documentation Root
 ## 1. Current Focus
 
 - Active Phase: Phase 1A
-- Active Milestone: M01
-- Active Tasks: LAKU-004 | Rei | PENDING_REVIEW
-- Next Recommended Task: Review LAKU-004 on POCO M7 Pro 5G
-- Pending Reviews: LAKU-004 manual review by Rei
+- Active Milestone: None (M01 complete)
+- Active Tasks: None
+- Next Recommended Task: LAKU-005 (M02, pending authorization)
+- Pending Reviews: None
 - Blockers: None
-- Implementation Approval: Approved by Rei
-- Last Updated: 2026-12-28
+- Implementation Approval: Phase 1A approved by Rei. No further task authorized.
+- Last Updated: 2026-12-29
 
-Rei explicitly authorized Phase 1A and LAKU-004. LAKU-001 through LAKU-003 are complete. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
+M01 closed on 2026-12-29. LAKU-001 through LAKU-004 are DONE. Both entry points build, gallery isolation is verified, and Rei accepted the sample on device. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
 
 The coordinator assigns tasks and maintains this summary. Rei coordinates until a permanent project manager is assigned. For concurrent assignments, list one row per active task under Active Tasks: `Task ID | Assignee | Status`. Each §5 task entry is authoritative for its status and evidence.
 
@@ -136,17 +136,16 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-004 — Implement Development Preview Gallery
 
-- Status: PENDING_REVIEW
+- Status: DONE
 - Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-003
 - References: AG21–AG29, QA11–QA15
 - Accept: Use lib/main_preview.dart with a debug-only registry under lib/dev/preview/. Group by category, show names and IDs, support full-screen inspection and gallery return outside product UI. Start with a theme sample.
 - Verify: Run flutter run -t lib/main_preview.dart and the normal target separately. Verify return, debug isolation and both builds.
-- Evidence: Separated debug preview entry, categorized lazy registry with unique-ID validation, full-screen inspector, and one token-based Theme Sample implemented without normal-app or dependency changes. Dart format and `flutter analyze` passed; 28 tests passed, including registry integrity, navigation, debug gating, and 16 width/text-scale combinations with semantics, contrast and tap-target checks.
-- Evidence: Both debug APKs built; normal APK preserved outside `build/`. APK contents isolate preview classes to the preview target; profile preview displayed only the unavailable message. Both targets launched on POCO M7 Pro 5G (Android 16), and the preview target displayed Theme Sample. Automatable checks passed; physical return, isolation, large-text and accessibility review remains for Rei.
-- Pending Review: Manual POCO interaction review of gallery, full-screen sample and return; manual TalkBack was not tested.
-- Next Action: Rei reviews the running preview, then authorizes application commit and DONE transition.
+- Evidence: Local app commit `25eb900` adds the debug gallery, categorized lazy builders with unique IDs, full-screen inspection and one theme sample. Format and analyzer passed. All 28 tests passed, including semantics, contrast and touch targets across 16 width and text scale combinations.
+- Evidence: Both debug APKs built and ran separately on POCO M7 Pro 5G (Android 16). The normal APK was preserved outside `build/` and contained no preview registry or gallery. The profile preview showed only the debug restriction message.
+- Evidence: Rei accepted the visuals and confirmed the sample opened and both the back arrow and Android Back gesture returned to the gallery without crashes, freezes, clipping or visible overflow. Manual TalkBack and release build were not tested.
 
 ### M02 — Authentication UI
 
