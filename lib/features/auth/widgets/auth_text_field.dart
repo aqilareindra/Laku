@@ -16,6 +16,7 @@ class AuthTextField extends StatefulWidget {
     this.focusNode,
     this.enabled = true,
     this.helperText,
+    this.helperInset = 0,
     this.feedback = AuthFieldFeedback.none,
     this.suffixIcon,
     this.suffixSemanticLabel,
@@ -30,6 +31,7 @@ class AuthTextField extends StatefulWidget {
   final FocusNode? focusNode;
   final bool enabled;
   final String? helperText;
+  final double helperInset;
   final AuthFieldFeedback feedback;
   final IconData? suffixIcon;
   final String? suffixSemanticLabel;
@@ -86,6 +88,7 @@ class _AuthTextFieldState extends State<AuthTextField> {
       controller: field.controller,
       focusNode: _focusNode,
       helperText: field.helperText,
+      helperInset: field.helperInset,
       feedback: field.feedback,
       enabled: field.enabled,
       autofocus: field.autofocus,

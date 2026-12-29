@@ -3,18 +3,25 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:laku/dev/preview/preview_registry.dart';
 
 void main() {
-  test('registers the theme sample and Login under separate categories', () {
-    final categories = createPreviewRegistry().categories;
-    expect(categories.map((category) => category.id), ['design', 'auth']);
-    final design = categories.first;
-    expect(design.name, 'Sistem desain');
-    expect(design.entries.single.id, 'theme');
-    expect(design.entries.single.name, 'Contoh tema');
-    final auth = categories.last;
-    expect(auth.name, 'Autentikasi');
-    expect(auth.entries.single.id, '7916');
-    expect(auth.entries.single.name, 'Login');
-  });
+  test(
+    'registers the theme sample and auth previews under separate categories',
+    () {
+      final categories = createPreviewRegistry().categories;
+      expect(categories.map((category) => category.id), ['design', 'auth']);
+      final design = categories.first;
+      expect(design.name, 'Sistem desain');
+      expect(design.entries.single.id, 'theme');
+      expect(design.entries.single.name, 'Contoh tema');
+      final auth = categories.last;
+      expect(auth.name, 'Autentikasi');
+      expect(auth.entries.map((entry) => (entry.id, entry.name)), [
+        ('7916', 'Login'),
+        ('7945', 'Register'),
+        ('8442', 'Pemulihan: Minta tautan'),
+        ('8450', 'Pemulihan: Periksa email'),
+      ]);
+    },
+  );
 
   test('rejects empty IDs and collisions within and across categories', () {
     PreviewCategory category(String id, List<String> items) => PreviewCategory(

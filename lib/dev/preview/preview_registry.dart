@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../../features/auth/views/login_screen.dart';
+import '../../features/auth/views/password_recovery_screen.dart';
+import '../../features/auth/views/register_screen.dart';
 import 'theme_sample.dart';
 
 typedef PreviewEntry = ({String id, String name, WidgetBuilder builder});
@@ -51,6 +53,23 @@ PreviewRegistry createPreviewRegistry() => PreviewRegistry([
   PreviewCategory(
     id: 'auth',
     name: 'Autentikasi',
-    entries: [(id: '7916', name: 'Login', builder: (_) => const LoginScreen())],
+    entries: [
+      (id: '7916', name: 'Login', builder: (_) => const LoginScreen()),
+      (id: '7945', name: 'Register', builder: (_) => const RegisterScreen()),
+      (
+        id: '8442',
+        name: 'Pemulihan: Minta tautan',
+        builder: (_) => const PasswordRecoveryScreen(
+          variant: PasswordRecoveryVariant.requestLink,
+        ),
+      ),
+      (
+        id: '8450',
+        name: 'Pemulihan: Periksa email',
+        builder: (_) => const PasswordRecoveryScreen(
+          variant: PasswordRecoveryVariant.checkEmail,
+        ),
+      ),
+    ],
   ),
 ]);
