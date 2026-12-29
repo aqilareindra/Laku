@@ -1,0 +1,153 @@
+import 'dart:ui' show SemanticsAction;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart' show CustomSemanticsAction;
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:laku/core/theme/laku_theme.dart';
+import 'package:laku/dev/preview/preview_gallery_app.dart';
+import 'package:laku/dev/preview/preview_gallery_screen.dart';
+import 'package:laku/dev/preview/preview_registry.dart';
+import 'package:laku/dev/preview/theme_sample.dart';
+
+Future<void> openSample(WidgetTester tester) async {
+  await tester.tap(find.text('Contoh tema'));
+  await tester.pumpAndSettle();
+  expect(find.byType(ThemeSample), findsOneWidget);
+  expect(find.text('Galeri pratinjau'), findsNothing);
+}
+
+void main() {
+  testWidgets(
+    'groups entries and builds only the selected full-screen preview',
+    (tester) async {
+      final built = <String>{};
+      const size = Size(390, 844);
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final registry = PreviewRegistry([
+        for (final id in ['a', 'b'])
+          PreviewCategory(
+            id: id,
+            name: 'Grup $id',
+            entries: [
+              (
+                id: 'item-$id',
+                name: 'Contoh $id',
+                builder: (context) {
+                  built.add(id);
+                  return SizedBox.expand(key: ValueKey(id));
+                },
+              ),
+            ],
+          ),
+      ]);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: LakuTheme.light,
+          home: PreviewGalleryScreen(registry: registry),
+        ),
+      );
+      expect(built, isEmpty);
+      final labels = [
+        'Grup a (a)',
+        'Contoh a',
+        'ID: item-a',
+        'Grup b (b)',
+        'Contoh b',
+        'ID: item-b',
+      ];
+      final positions = labels
+          .map((s) => tester.getTopLeft(find.text(s)).dy)
+          .toList();
+      expect(positions, orderedEquals([...positions]..sort()));
+      await tester.tap(find.text('Contoh b'));
+      await tester.pumpAndSettle();
+      expect(built, {'b'});
+      expect(
+        tester.getRect(find.byKey(const ValueKey('b'))),
+        Offset.zero & size,
+      );
+      expect(find.byType(AppBar), findsNothing);
+      expect(find.byType(IconButton), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'Android Back, the sample button and the accessible action return to the gallery',
+    (tester) async {
+      await tester.pumpWidget(const PreviewGalleryApp());
+      await openSample(tester);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Contoh tema'), findsOneWidget);
+
+      await openSample(tester);
+      await tester.tap(find.byTooltip('Kembali ke galeri'));
+      await tester.pumpAndSettle();
+      expect(find.text('Contoh tema'), findsOneWidget);
+
+      await openSample(tester);
+      tester.semantics.performAction(
+        find.semantics.byAction(SemanticsAction.customAction),
+        SemanticsAction.customAction,
+        args: CustomSemanticsAction.getIdentifier(
+          const CustomSemanticsAction(label: 'Kembali ke galeri'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Contoh tema'), findsOneWidget);
+    },
+  );
+
+  testWidgets('Tab and Enter open a preview and Escape returns', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const PreviewGalleryApp());
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.byType(ThemeSample), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.text('Contoh tema'), findsOneWidget);
+  });
+
+  for (final width in [320, 360, 390, 412, 599, 600, 839, 840]) {
+    testWidgets('gallery and sample are accessible at $width dp', (
+      tester,
+    ) async {
+      final size = Size(width.toDouble(), width == 320 ? 568 : 844);
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      for (final scale in [1.0, 2.0]) {
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        await tester.pumpWidget(const PreviewGalleryApp());
+        await tester.scrollUntilVisible(find.text('Contoh tema'), 180);
+        await tester.pumpAndSettle();
+        expect(find.bySemanticsLabel(RegExp('Contoh tema')), findsOneWidget);
+        await checkAccessibility(tester);
+        await openSample(tester);
+        expect(find.byTooltip('Kembali ke galeri'), findsOneWidget);
+        expect(find.text('Figtree'), findsOneWidget);
+        await checkAccessibility(tester);
+        await tester.scrollUntilVisible(find.text('Kesalahan'), 180);
+        await tester.pumpAndSettle();
+        expect(find.text('Kesalahan').hitTestable(), findsOneWidget);
+        await checkAccessibility(tester);
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      }
+    });
+  }
+}
+
+Future<void> checkAccessibility(WidgetTester tester) async {
+  expect(tester.takeException(), isNull);
+  await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+  await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+  await expectLater(tester, meetsGuideline(textContrastGuideline));
+}
