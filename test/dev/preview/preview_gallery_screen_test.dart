@@ -10,6 +10,8 @@ import 'package:laku/dev/preview/preview_gallery_screen.dart';
 import 'package:laku/dev/preview/preview_registry.dart';
 import 'package:laku/dev/preview/theme_sample.dart';
 import 'package:laku/features/auth/views/login_screen.dart';
+import 'package:laku/features/auth/views/password_recovery_screen.dart';
+import 'package:laku/features/auth/views/register_screen.dart';
 
 Future<void> openSample(WidgetTester tester) async {
   await tester.tap(find.text('Contoh tema'));
@@ -21,6 +23,48 @@ Future<void> openSample(WidgetTester tester) async {
 }
 
 void main() {
+  for (final (id, variant) in [
+    ('8442', PasswordRecoveryVariant.requestLink),
+    ('8450', PasswordRecoveryVariant.checkEmail),
+  ]) {
+    testWidgets('opens $id directly over Login and returns with Back', (
+      tester,
+    ) async {
+      await tester.pumpWidget(const PreviewGalleryApp());
+      final recovery = find.byType(PasswordRecoveryScreen, skipOffstage: false);
+      expect(recovery, findsNothing);
+      await tester.scrollUntilVisible(find.text('ID: $id'), 120);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('ID: $id'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<PasswordRecoveryScreen>(recovery).variant, variant);
+      expect(find.byType(LoginScreen), findsOneWidget);
+      expect(find.byType(RegisterScreen, skipOffstage: false), findsNothing);
+      expect(find.text('Galeri pratinjau'), findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(recovery, findsNothing);
+      expect(find.text('Galeri pratinjau'), findsOneWidget);
+    });
+  }
+
+  testWidgets('opens Register independently and returns to the gallery', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const PreviewGalleryApp());
+    final register = find.byType(RegisterScreen, skipOffstage: false);
+    expect(register, findsNothing);
+    await tester.tap(find.text('ID: 7945'));
+    await tester.pumpAndSettle();
+    expect(register, findsOneWidget);
+    expect(find.byType(LoginScreen, skipOffstage: false), findsNothing);
+    expect(find.text('Mulai perjalananmu!'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(register, findsNothing);
+    expect(find.text('Galeri pratinjau'), findsOneWidget);
+  });
+
   testWidgets('opens Login independently and returns to the gallery', (
     tester,
   ) async {

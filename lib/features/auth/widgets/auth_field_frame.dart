@@ -12,6 +12,7 @@ class _AuthFieldFrame extends StatelessWidget {
     required this.obscureText,
     required this.feedback,
     required this.focused,
+    required this.helperInset,
     this.helperText,
     this.suffixIcon,
     this.suffixSemanticLabel,
@@ -28,6 +29,7 @@ class _AuthFieldFrame extends StatelessWidget {
   final AuthFieldFeedback feedback;
   final bool focused;
   final String? helperText;
+  final double helperInset;
   final IconData? suffixIcon;
   final String? suffixSemanticLabel;
 
@@ -194,9 +196,12 @@ class _AuthFieldFrame extends StatelessWidget {
           },
         ),
         const SizedBox(height: LakuSpacing.s4),
-        Text(
-          helperText ?? ' ',
-          style: theme.textTheme.bodySmall?.copyWith(color: helperColor),
+        Padding(
+          padding: EdgeInsets.only(left: helperInset),
+          child: Text(
+            helperText ?? ' ',
+            style: theme.textTheme.bodySmall?.copyWith(color: helperColor),
+          ),
         ),
         const SizedBox(height: LakuSpacing.s4),
       ],

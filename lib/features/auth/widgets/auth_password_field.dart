@@ -11,6 +11,7 @@ class AuthPasswordField extends StatelessWidget {
     this.focusNode,
     this.enabled = true,
     this.helperText,
+    this.helperInset = 0,
     this.feedback = AuthFieldFeedback.none,
     this.visible = false,
   });
@@ -21,6 +22,7 @@ class AuthPasswordField extends StatelessWidget {
   final FocusNode? focusNode;
   final bool enabled;
   final String? helperText;
+  final double helperInset;
   final AuthFieldFeedback feedback;
   final bool visible;
 
@@ -33,6 +35,7 @@ class AuthPasswordField extends StatelessWidget {
       focusNode: focusNode,
       enabled: enabled,
       helperText: helperText,
+      helperInset: helperInset,
       feedback: feedback,
       suffixIcon: visible ? Icons.visibility : Icons.visibility_off,
       suffixSemanticLabel: visible
