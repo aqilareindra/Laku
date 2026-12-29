@@ -5,15 +5,18 @@ v1.1 · 2026-12-27 · Documentation Root
 ## 1. Current Focus
 
 - Active Phase: Phase 1A
-- Active Milestone: M03 (Main Screens UI)
+- Active Milestone: M05 (Understanding & Discussion UI, next for read-only planning)
 - Active Tasks: None
-- Next Recommended Task: LAKU-009 (M03, TODO, unassigned and not authorized)
+- Next Recommended Task: LAKU-020 (B03, TODO, unassigned, read-only planning only)
+- Demo First sequence: Rei selected B03 (M05, LAKU-020 through LAKU-023) next. M04 remains pending for B04. Priorities and dependencies are unchanged.
 - Pending Reviews: None
 - Blockers: None
-- Implementation Approval: Rei approved Phase 1A, LAKU-005 and LAKU-006, then B01 (LAKU-007 and LAKU-008). B02 implementation is not authorized.
+- Implementation Approval: Rei approved Phase 1A, LAKU-005 and LAKU-006, B01 (LAKU-007 and LAKU-008) and B02 (LAKU-009 through LAKU-014). B03 implementation is NOT authorized.
 - Last Updated: 2026-12-29
 
-M01 closed on 2026-12-29. Both entry points build, gallery isolation is verified, and Rei accepted the sample on device. LAKU-005 and LAKU-006 closed on 2026-12-29 after PR #9 and PR #10 respectively merged into `develop`. M02 closed on 2026-12-29 after Rei accepted all four authentication previews on POCO M7 Pro and PR #11 merged into `develop`. LAKU-001 through LAKU-008 are DONE: 8/40 implementation tasks, 4/32 prototype frames and 2/18 milestones complete. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
+M01 closed on 2026-12-29. Both entry points build, gallery isolation is verified, and Rei accepted the sample on device. LAKU-005 and LAKU-006 closed on 2026-12-29 after PR #9 and PR #10 respectively merged into `develop`. M02 closed on 2026-12-29 after Rei accepted all four authentication previews on POCO M7 Pro and PR #11 merged into `develop`.
+
+M03 closed on 2026-12-29 after PR #12 merged into `develop`. Rei confirmed the correct active tab and reachable final content in each of the five main previews on POCO M7 Pro. LAKU-001 through LAKU-014 are DONE: 14/40 implementation tasks, 9/32 prototype frames and 3/18 milestones complete (M01, M02, M03). Phase 1A remains active. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
 
 The coordinator assigns tasks and maintains this summary. Rei coordinates until a permanent project manager is assigned. For concurrent assignments, list one row per active task under Active Tasks: `Task ID | Assignee | Status`. Each §5 task entry is authoritative for its status and evidence.
 
@@ -212,16 +215,22 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-009 — Build Main Layout & Navigation UI
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-004
 - References: UF-02, L1–L3, L6 · Component sources: 7974, 3849, 8473, 8522, 8568
+- Evidence: MainScaffold, master 1592. Independent harness passed all five static selections, order, insets, scrolling and FAB clearance at 320/360/390/412/599/600/839/840 dp, scales 1 and 2. Format passed, analyzer clean, 127 tests passed before dependent work.
+- Evidence: Rei’s B02-only AG17 exception allowed sequential LAKU-010 through LAKU-014 while only the grouped device review was pending. Rei accepted all five active destinations, gallery access and Android Back on POCO M7 Pro. LAKU-009 closed first.
+- Evidence: Laku Documentation Guard passed on `44037cb` (run 52562289890). PR #12 merged into `develop` as `6940b02` (parents `3e39da1`, `44037cb`). The merged tree matches the reviewed head.
 - Accept: Share scaffold, padding and insets. Set Beranda, Roadmap, Forum, Proyek or Profil active by parameter. Show one adaptive bar or rail without routing.
 - Verify: Preview all five selections around 600 dp. Check order and content clearance.
 
 #### LAKU-010 — Render Home V2
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
+- Evidence: 7974 passed gallery, responsive layout, action position and category spacing checks. Rei confirmed the Home content and Alamat IP at 20% on POCO M7 Pro and accepted temporary `Icons.router` at the reference size pending verified export rights for master 3879.
 - Priority: P1
 - Depends on: LAKU-009
 - References: UF-02, L6 · FigCraft: 7974
@@ -230,7 +239,9 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-011 — Render Explore
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
+- Evidence: 3849 passed 18 targeted tests including Roadmap selection, action clearance and focus at 320 dp with 2x text. Rei accepted L1 navigation on POCO M7 Pro and confirmed keyboard access and scrolling to the full interest-test action.
 - Priority: P1
 - Depends on: LAKU-009
 - References: UF-02, L1 · FigCraft: 3849
@@ -239,7 +250,9 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-012 — Render Forum Home
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
+- Evidence: 8473 uses the three source threads and six shared topic filters. 54 cumulative preview tests passed including two filter rows at 390 dp and final comment clearance above the FAB. On POCO M7 Pro, Rei accepted three filter rows and the native FAB shadow and confirmed scrolling reveals the last thread and engagement controls without obstruction.
 - Priority: P1
 - Depends on: LAKU-009
 - References: UF-07, L6 · FigCraft: 8473
@@ -248,7 +261,9 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-013 — Render Locked Project Home
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
+- Evidence: 8522 passed 18 targeted tests including four lock cues, exact message, available alternative, reference spacing and scrolling. Rei confirmed the locked project and requirements on POCO M7 Pro and accepted the inset tab underline and temporary `Icons.router` in place of 3879.
 - Priority: P1
 - Depends on: LAKU-009
 - References: UF-05, L6 · FigCraft: 8522
@@ -257,7 +272,11 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-014 — Render Profile Home
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
+- Evidence: 8568 passed statistics, six menu rows, Edit Profil size and last menu reachability checks. Rei confirmed the statistics and access to all menus on POCO M7 Pro (Android 16).
+- Evidence: B02 formatting, analyzer, 219/219 Flutter tests and both normal and preview debug APK builds passed. No Phase 1A integration scenarios were available.
+- Evidence: Compared 7974, 3849, 8473, 8522 and 8568 with FigCraft at 390 × 844. Rei accepted all five previews on device, including K5 Material Icons and the deviations above. No crashes, overflow or unintended interactions observed. Physical TalkBack: NOT VERIFIED.
 - Priority: P1
 - Depends on: LAKU-009
 - References: UF-08, L6 · FigCraft: 8568
