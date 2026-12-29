@@ -74,9 +74,11 @@ class _AuthFieldFrame extends StatelessWidget {
     final valueStyle = theme.textTheme.bodyLarge!;
     final valueHeight =
         scaler.scale(valueStyle.fontSize!) * (valueStyle.height ?? 1);
-    final inputHeight = valueHeight > LakuTouchSize.t48
-        ? valueHeight
-        : LakuTouchSize.t48;
+    // The 44 dp reference text block has equal insets in the 64 dp container.
+    const referenceHeight = 64.0;
+    const verticalInset = (referenceHeight - 44) / 2;
+    final textDirection = Directionality.of(context);
+    final suffixSpace = suffixIcon == null ? 0.0 : LakuSpacing.s32;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -87,25 +89,20 @@ class _AuthFieldFrame extends StatelessWidget {
             final labelPainter =
                 TextPainter(
                   text: TextSpan(text: label, style: labelStyle),
-                  textDirection: Directionality.of(context),
+                  textDirection: textDirection,
                   textScaler: scaler,
                 )..layout(
                   maxWidth:
-                      constraints.maxWidth -
-                      LakuSpacing.s32 -
-                      (suffixIcon == null ? 0 : LakuSpacing.s32),
+                      constraints.maxWidth - LakuSpacing.s32 - suffixSpace,
                 );
-            final inputTop =
-                LakuSpacing.s8 +
-                labelPainter.height +
-                LakuSpacing.s4 -
-                (inputHeight - valueHeight) / 2;
-            final fieldTop = inputTop > LakuSpacing.s16
-                ? inputTop
-                : LakuSpacing.s16;
-            final containerHeight = fieldTop + inputHeight > 64
-                ? fieldTop + inputHeight
-                : 64.0;
+            final valueTop =
+                verticalInset + labelPainter.height + LakuSpacing.s4;
+            labelPainter.dispose();
+            final tapPaddingTop =
+                (LakuTouchSize.t48 - valueHeight - verticalInset).clamp(
+                  0.0,
+                  valueTop,
+                );
 
             return DecoratedBox(
               decoration: BoxDecoration(
@@ -119,25 +116,16 @@ class _AuthFieldFrame extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(
                   horizontal: LakuSpacing.s16,
                 ),
-                child: SizedBox(
-                  height: containerHeight,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: referenceHeight),
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
-                      Positioned(
-                        top: LakuSpacing.s8,
-                        left: 0,
-                        right: suffixIcon == null ? 0 : LakuSpacing.s32,
-                        child: Text(
-                          label,
-                          style: labelStyle.copyWith(color: labelColor),
+                      Padding(
+                        padding: EdgeInsets.only(
+                          top: valueTop - tapPaddingTop,
+                          right: suffixSpace,
                         ),
-                      ),
-                      Positioned(
-                        top: fieldTop,
-                        height: inputHeight,
-                        left: 0,
-                        right: suffixIcon == null ? 0 : 33,
                         child: Semantics(
                           label: label,
                           child: TextField(
@@ -148,30 +136,51 @@ class _AuthFieldFrame extends StatelessWidget {
                             keyboardType: keyboardType,
                             obscureText: obscureText,
                             style: valueStyle.copyWith(color: valueColor),
-                            textAlignVertical: TextAlignVertical.center,
-                            decoration: InputDecoration.collapsed(
-                              hintText: hintText,
-                              hintStyle: valueStyle.copyWith(color: hintColor),
+                            textAlignVertical: TextAlignVertical.top,
+                            decoration: InputDecoration(
+                              isCollapsed: true,
+                              border: InputBorder.none,
+                              contentPadding: EdgeInsets.only(
+                                top: tapPaddingTop,
+                                bottom: verticalInset,
+                              ),
+                              // Wrap the hint independently of the single-line input.
+                              hint: Text(
+                                hintText,
+                                style: valueStyle.copyWith(color: hintColor),
+                              ),
                             ),
                           ),
                         ),
                       ),
+                      Positioned(
+                        top: verticalInset,
+                        left: 0,
+                        right: suffixSpace,
+                        child: Text(
+                          label,
+                          style: labelStyle.copyWith(color: labelColor),
+                        ),
+                      ),
                       if (suffixIcon case final icon?)
                         Positioned(
-                          top: (containerHeight - LakuTouchSize.t48) / 2,
+                          top: 0,
+                          bottom: 0,
                           right: -LakuSpacing.s12,
-                          child: SizedBox(
-                            width: LakuTouchSize.t48,
-                            height: LakuTouchSize.t48,
-                            child: Center(
-                              child: Semantics(
-                                label: suffixSemanticLabel,
-                                child: Icon(
-                                  icon,
-                                  size: LakuIconSize.i24,
-                                  color: enabled
-                                      ? theme.colorScheme.primary
-                                      : semantic.disabled,
+                          width: LakuTouchSize.t48,
+                          child: Align(
+                            child: SizedBox.square(
+                              dimension: LakuTouchSize.t48,
+                              child: Center(
+                                child: Semantics(
+                                  label: suffixSemanticLabel,
+                                  child: Icon(
+                                    icon,
+                                    size: LakuIconSize.i24,
+                                    color: enabled
+                                        ? theme.colorScheme.primary
+                                        : semantic.disabled,
+                                  ),
                                 ),
                               ),
                             ),

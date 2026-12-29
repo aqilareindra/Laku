@@ -9,6 +9,7 @@ import 'package:laku/dev/preview/preview_gallery_app.dart';
 import 'package:laku/dev/preview/preview_gallery_screen.dart';
 import 'package:laku/dev/preview/preview_registry.dart';
 import 'package:laku/dev/preview/theme_sample.dart';
+import 'package:laku/features/auth/views/login_screen.dart';
 
 Future<void> openSample(WidgetTester tester) async {
   await tester.tap(find.text('Contoh tema'));
@@ -20,6 +21,30 @@ Future<void> openSample(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('opens Login independently and returns to the gallery', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const PreviewGalleryApp());
+    final login = find.byType(LoginScreen, skipOffstage: false);
+    expect(find.text('Autentikasi (auth)'), findsOneWidget);
+    expect(find.text('ID: 7916'), findsOneWidget);
+    expect(login, findsNothing);
+
+    await tester.tap(find.text('Login'));
+    await tester.pumpAndSettle();
+    expect(login, findsOneWidget);
+    expect(find.byType(ThemeSample, skipOffstage: false), findsNothing);
+    expect(find.text('Galeri pratinjau'), findsNothing);
+    expect(find.text('Selamat datang kembali!'), findsOneWidget);
+    expect(find.byType(AppBar), findsNothing);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(login, findsNothing);
+    expect(find.text('Galeri pratinjau'), findsOneWidget);
+    expect(find.text('Contoh tema'), findsOneWidget);
+  });
+
   testWidgets(
     'groups entries and builds only the selected full-screen preview',
     (tester) async {
