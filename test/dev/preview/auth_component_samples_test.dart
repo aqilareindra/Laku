@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:laku/core/theme/laku_dimensions.dart';
 import 'package:laku/core/theme/laku_theme.dart';
@@ -11,10 +12,23 @@ import 'package:laku/features/auth/widgets/auth_password_field.dart';
 import 'package:laku/features/auth/widgets/auth_text_field.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    final fonts = FontLoader('Figtree');
+    for (final weight in ['Regular', 'SemiBold', 'Bold']) {
+      fonts.addFont(
+        rootBundle.load('assets/fonts/figtree/Figtree-$weight.ttf'),
+      );
+    }
+    await fonts.load();
+  });
+
   testWidgets('gallery keeps one theme entry and includes component states', (
     tester,
   ) async {
-    final category = createPreviewRegistry().categories.single;
+    final category = createPreviewRegistry().categories.singleWhere(
+      (category) => category.id == 'design',
+    );
     expect(category.entries, hasLength(1));
     expect(category.entries.single.id, 'theme');
 

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../features/auth/views/login_screen.dart';
 import 'theme_sample.dart';
 
 typedef PreviewEntry = ({String id, String name, WidgetBuilder builder});
@@ -46,5 +47,10 @@ PreviewRegistry createPreviewRegistry() => PreviewRegistry([
     entries: [
       (id: 'theme', name: 'Contoh tema', builder: (_) => const ThemeSample()),
     ],
+  ),
+  PreviewCategory(
+    id: 'auth',
+    name: 'Autentikasi',
+    entries: [(id: '7916', name: 'Login', builder: (_) => const LoginScreen())],
   ),
 ]);
