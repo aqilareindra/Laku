@@ -7,12 +7,18 @@ void main() {
     'registers the theme sample and auth previews under separate categories',
     () {
       final categories = createPreviewRegistry().categories;
-      expect(categories.map((category) => category.id), ['design', 'auth']);
+      expect(categories.map((category) => category.id), [
+        'design',
+        'auth',
+        'main',
+      ]);
+      expect(categories.singleWhere((c) => c.id == 'main').name, 'Layar utama');
+      expect(categories.expand((c) => c.entries), hasLength(10));
       final design = categories.first;
       expect(design.name, 'Sistem desain');
       expect(design.entries.single.id, 'theme');
       expect(design.entries.single.name, 'Contoh tema');
-      final auth = categories.last;
+      final auth = categories.singleWhere((c) => c.id == 'auth');
       expect(auth.name, 'Autentikasi');
       expect(auth.entries.map((entry) => (entry.id, entry.name)), [
         ('7916', 'Login'),

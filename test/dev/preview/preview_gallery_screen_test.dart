@@ -44,6 +44,10 @@ void main() {
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(recovery, findsNothing);
+      expect(find.text('ID: $id').hitTestable(), findsOneWidget);
+      // The longer gallery can evict the heading while scrolled to recovery.
+      await tester.scrollUntilVisible(find.text('Galeri pratinjau'), -120);
+      await tester.pumpAndSettle();
       expect(find.text('Galeri pratinjau'), findsOneWidget);
     });
   }

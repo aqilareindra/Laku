@@ -1,8 +1,14 @@
 import 'package:flutter/widgets.dart';
 
+import '../../app/main_scaffold.dart';
 import '../../features/auth/views/login_screen.dart';
 import '../../features/auth/views/password_recovery_screen.dart';
 import '../../features/auth/views/register_screen.dart';
+import '../../features/forum/views/forum_screen.dart';
+import '../../features/home/views/home_screen.dart';
+import '../../features/profile/views/profile_screen.dart';
+import '../../features/project/views/project_screen.dart';
+import '../../features/roadmap/views/explore_screen.dart';
 import 'theme_sample.dart';
 
 typedef PreviewEntry = ({String id, String name, WidgetBuilder builder});
@@ -68,6 +74,58 @@ PreviewRegistry createPreviewRegistry() => PreviewRegistry([
         name: 'Pemulihan: Periksa email',
         builder: (_) => const PasswordRecoveryScreen(
           variant: PasswordRecoveryVariant.checkEmail,
+        ),
+      ),
+    ],
+  ),
+  PreviewCategory(
+    id: 'main',
+    name: 'Layar utama',
+    entries: [
+      (
+        id: '7974',
+        name: 'Beranda',
+        builder: (_) => const MainScaffold(
+          destination: MainDestination.home,
+          header: HomeHeader(),
+          content: HomeScreen(),
+        ),
+      ),
+      (
+        id: '3849',
+        name: 'Jelajahi bidang',
+        builder: (_) => const MainScaffold(
+          destination: MainDestination.roadmap,
+          header: ExploreHeader(),
+          content: ExploreScreen(),
+        ),
+      ),
+      (
+        id: '8473',
+        name: 'Forum',
+        builder: (_) => const MainScaffold(
+          destination: MainDestination.forum,
+          header: ForumHeader(),
+          content: ForumScreen(),
+          floatingActionButton: ForumAddButton(),
+        ),
+      ),
+      (
+        id: '8522',
+        name: 'Proyek terkunci',
+        builder: (_) => const MainScaffold(
+          destination: MainDestination.project,
+          header: ProjectHeader(),
+          content: ProjectScreen(),
+        ),
+      ),
+      (
+        id: '8568',
+        name: 'Profil',
+        builder: (_) => const MainScaffold(
+          destination: MainDestination.profile,
+          header: ProfileHeader(),
+          content: ProfileScreen(),
         ),
       ),
     ],
