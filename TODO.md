@@ -7,13 +7,13 @@ v1.1 · 2026-12-27 · Documentation Root
 - Active Phase: Phase 1A
 - Active Milestone: M02
 - Active Tasks: None
-- Next Recommended Task: LAKU-006 (M02, pending separate assignment and authorization)
+- Next Recommended Task: LAKU-007 (M02, TODO, unassigned and not authorized)
 - Pending Reviews: None
 - Blockers: None
-- Implementation Approval: Phase 1A and LAKU-005 approved by Rei. No further task authorized.
+- Implementation Approval: Rei approved Phase 1A, LAKU-005 and LAKU-006. No further task authorized.
 - Last Updated: 2026-12-29
 
-M01 closed on 2026-12-29. LAKU-005 closed on 2026-12-29 after PR #9 merged into `develop`. LAKU-001 through LAKU-005 are DONE. Both entry points build, gallery isolation is verified, and Rei accepted the sample on device. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
+M01 closed on 2026-12-29. Both entry points build, gallery isolation is verified, and Rei accepted the sample on device. M02 remains active: LAKU-005 and LAKU-006 closed on 2026-12-29 after PR #9 and PR #10 respectively merged into `develop`. LAKU-001 through LAKU-006 are DONE. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
 
 The coordinator assigns tasks and maintains this summary. Rei coordinates until a permanent project manager is assigned. For concurrent assignments, list one row per active task under Active Tasks: `Task ID | Assignee | Status`. Each §5 task entry is authoritative for its status and evidence.
 
@@ -169,12 +169,16 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-006 — Render Login
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-005
 - References: UF-01, L5 · FigCraft: 7916
 - Accept: Show identity, email, password, Masuk, Daftar and recovery affordances. Preserve all verified elements.
 - Verify: Compare spacing and keyboard clearance on a short screen.
+- Evidence: Static Login matches the 390 × 844 layout of FigCraft 7916 and opens independently from a lazy entry under Autentikasi. Shared fields now align hints, input and caret 4 dp below the label. Hints wrap at 200% text scale while input stays single-line and passwords stay masked. Material Icons remain the fallback because source icon licensing is unverified.
+- Evidence: Formatting and `git diff --check` passed, analyzer reported no issues and all 76 tests passed, including 320 × 568 keyboard clearance, semantics, contrast and touch targets. Rei approved the latest debug preview visually on POCO M7 Pro 5G (384 × 853 dp). Manual accessibility checks were not reported.
+- Evidence: Laku Documentation Guard passed on reviewed commit `52b0faf7b87571640f29f07abd2dfa5ac8866539` (run 52494328250). PR #10 merged into `develop` on 2026-12-29 as `c69e38c53e06f28ad5ac6beeb71c0c7f00a96c92`. The merged tree matches the reviewed commit.
 
 #### LAKU-007 — Render Register
 
