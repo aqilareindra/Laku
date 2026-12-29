@@ -146,6 +146,7 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 - Evidence: Local app commit `25eb900` adds the debug gallery, categorized lazy builders with unique IDs, full-screen inspection and one theme sample. Format and analyzer passed. All 28 tests passed, including semantics, contrast and touch targets across 16 width and text scale combinations.
 - Evidence: Both debug APKs built and ran separately on POCO M7 Pro 5G (Android 16). The normal APK was preserved outside `build/` and contained no preview registry or gallery. The profile preview showed only the debug restriction message.
 - Evidence: Rei accepted the visuals and confirmed the sample opened and both the back arrow and Android Back gesture returned to the gallery without crashes, freezes, clipping or visible overflow. Manual TalkBack and release build were not tested.
+- Evidence: Application PR #8 merged into `develop` as merge commit `d3bce05` (parents `a9b7d29`, `25eb900`); the merged tree matches reviewed feature `25eb900`, and local and remote `develop` are synchronized.
 
 ### M02 — Authentication UI
 
