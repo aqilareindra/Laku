@@ -5,15 +5,15 @@ v1.1 · 2026-12-27 · Documentation Root
 ## 1. Current Focus
 
 - Active Phase: Phase 1A
-- Active Milestone: None (M01 complete)
+- Active Milestone: M02
 - Active Tasks: None
-- Next Recommended Task: LAKU-005 (M02, pending authorization)
+- Next Recommended Task: LAKU-006 (M02, pending separate assignment and authorization)
 - Pending Reviews: None
 - Blockers: None
-- Implementation Approval: Phase 1A approved by Rei. No further task authorized.
+- Implementation Approval: Phase 1A and LAKU-005 approved by Rei. No further task authorized.
 - Last Updated: 2026-12-29
 
-M01 closed on 2026-12-29. LAKU-001 through LAKU-004 are DONE. Both entry points build, gallery isolation is verified, and Rei accepted the sample on device. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
+M01 closed on 2026-12-29. LAKU-005 closed on 2026-12-29 after PR #9 merged into `develop`. LAKU-001 through LAKU-005 are DONE. Both entry points build, gallery isolation is verified, and Rei accepted the sample on device. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
 
 The coordinator assigns tasks and maintains this summary. Rei coordinates until a permanent project manager is assigned. For concurrent assignments, list one row per active task under Active Tasks: `Task ID | Assignee | Status`. Each §5 task entry is authoritative for its status and evidence.
 
@@ -154,12 +154,18 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-005 — Build Authentication UI Components
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-004
 - References: K1–K7, L5, B5 · Component sources: 7916, 7945
 - Accept: Share matching field, password, button and header styles. Keep auth-only widgets local. Render required states without form rules.
 - Verify: Widget-test layout, focus appearance and touch targets.
+- Evidence: Added shared authentication field and password widgets, filled/text buttons, and source-spaced headers under `lib/features/auth/widgets/`. Integrated component examples into Theme Sample without adding a gallery entry or changing normal app imports. Phase 1A keeps error, loading and success states presentational without auth flow or form rules.
+- Evidence: Targeted read-only FigCraft review against frames 7916 and 7945 and authentication masters confirmed the 4 dp label-to-value spacing, left alignment, 20 dp loading ring with 8 dp gap, registration password helper override, and button label and size overrides.
+- Evidence: Rei confirmed on POCO M7 Pro 5G: component rendering, actual field focus appearance, keyboard visibility and scrolling, and loading indicator animation PASS; no visible overflow reported. This is user-confirmed physical evidence, not independent device verification, and it predates the corrected Email icon.
+- Evidence: The Theme Sample default Email field uses the trailing `Icons.mail_outline` fallback with the `Email` semantic label, preserving error and success overrides and keeping generic fields free of email-specific behavior. Automated widget assertions verify the 24 dp icon, primary color, alignment and semantics; this automated verification of the corrected icon is separate from the prior physical review. Material Icons remain a disclosed fallback where source icon licensing is unverified. The gallery regression assertion that `Galeri pratinjau` is absent after opening Theme Sample is restored.
+- Evidence: Formatting, `flutter analyze --no-pub`, `git diff --check`, and all 50 tests passed. Documentation Guard passed. PR #9 merged into `develop` as merge commit `403af611d0e03a25cebe9154d3ec593886f39e34` from reviewed head `a402282959bef3916c0836558a1c4820fc21d7c8`; integrated tree matches the reviewed head.
 
 #### LAKU-006 — Render Login
 
