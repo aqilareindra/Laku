@@ -12,7 +12,9 @@ import 'package:laku/dev/preview/theme_sample.dart';
 
 Future<void> openSample(WidgetTester tester) async {
   await tester.tap(find.text('Contoh tema'));
-  await tester.pumpAndSettle();
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 800));
+  await tester.pump();
   expect(find.byType(ThemeSample), findsOneWidget);
   expect(find.text('Galeri pratinjau'), findsNothing);
 }
@@ -107,7 +109,8 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pumpAndSettle();
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.byType(ThemeSample), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pumpAndSettle();
@@ -133,8 +136,17 @@ void main() {
         expect(find.byTooltip('Kembali ke galeri'), findsOneWidget);
         expect(find.text('Figtree'), findsOneWidget);
         await checkAccessibility(tester);
-        await tester.scrollUntilVisible(find.text('Kesalahan'), 180);
-        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.text('Kesalahan'),
+          180,
+          scrollable: find
+              .descendant(
+                of: find.byType(ThemeSample),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        await tester.pump(const Duration(milliseconds: 400));
         expect(find.text('Kesalahan').hitTestable(), findsOneWidget);
         await checkAccessibility(tester);
         await tester.binding.handlePopRoute();

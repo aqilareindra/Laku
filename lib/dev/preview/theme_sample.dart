@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/laku_colors.dart';
 import '../../core/theme/laku_dimensions.dart';
 import '../../core/theme/laku_elevation.dart';
+import 'auth_component_samples.dart';
 
 class ThemeSample extends StatelessWidget {
   const ThemeSample({super.key});
@@ -87,6 +88,7 @@ class ThemeSample extends StatelessWidget {
                 ),
               ),
             ],
+            const AuthComponentSamples(),
           ],
         ),
       ),
