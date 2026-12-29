@@ -5,15 +5,15 @@ v1.1 · 2026-12-27 · Documentation Root
 ## 1. Current Focus
 
 - Active Phase: Phase 1A
-- Active Milestone: M02
+- Active Milestone: M03 (Main Screens UI)
 - Active Tasks: None
-- Next Recommended Task: LAKU-007 (M02, TODO, unassigned and not authorized)
+- Next Recommended Task: LAKU-009 (M03, TODO, unassigned and not authorized)
 - Pending Reviews: None
 - Blockers: None
-- Implementation Approval: Rei approved Phase 1A, LAKU-005 and LAKU-006. No further task authorized.
+- Implementation Approval: Rei approved Phase 1A, LAKU-005 and LAKU-006, then B01 (LAKU-007 and LAKU-008). B02 implementation is not authorized.
 - Last Updated: 2026-12-29
 
-M01 closed on 2026-12-29. Both entry points build, gallery isolation is verified, and Rei accepted the sample on device. M02 remains active: LAKU-005 and LAKU-006 closed on 2026-12-29 after PR #9 and PR #10 respectively merged into `develop`. LAKU-001 through LAKU-006 are DONE. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
+M01 closed on 2026-12-29. Both entry points build, gallery isolation is verified, and Rei accepted the sample on device. LAKU-005 and LAKU-006 closed on 2026-12-29 after PR #9 and PR #10 respectively merged into `develop`. M02 closed on 2026-12-29 after Rei accepted all four authentication previews on POCO M7 Pro and PR #11 merged into `develop`. LAKU-001 through LAKU-008 are DONE: 8/40 implementation tasks, 4/32 prototype frames and 2/18 milestones complete. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
 
 The coordinator assigns tasks and maintains this summary. Rei coordinates until a permanent project manager is assigned. For concurrent assignments, list one row per active task under Active Tasks: `Task ID | Assignee | Status`. Each §5 task entry is authoritative for its status and evidence.
 
@@ -182,21 +182,29 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-007 — Render Register
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-005
 - References: UF-01, L5 · FigCraft: 7945
 - Accept: Show full name, email, password, confirmation, visibility icons, eight-character guidance and both account actions.
 - Verify: Check the last field and action remain reachable with the keyboard.
+- Evidence: Compared Register 7945 and Login 7916 with FigCraft at 390 × 844. Register shares the Login layout and inert actions, masks both passwords and insets the helper by 16 dp. Widget tests verified focus order, semantics, contrast, touch targets and access to confirmation and actions with the keyboard at 320 × 568.
+- Evidence: Rei accepted Register, the Login regression check, keyboard and scrolling on POCO M7 Pro, including the Material Icons fallback. Physical TalkBack: NOT VERIFIED (not part of the reported device checks).
+- Evidence: B01 formatting, analyzer, Git diff checks, 111 Flutter tests and both debug APK builds passed. Laku Documentation Guard passed on reviewed head `277c9d24a9493d49623d6856fd7bdc97da76f651`. PR #11 merged into `develop` as `3e39da178c74156ca9ff89176fd542ef8a50b848` with the same tree.
 
 #### LAKU-008 — Preview Password Recovery Panels
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-006
 - References: UF-01, L5 · FigCraft: 8442, 8450
 - Accept: Show request and check-email panels independently over Login with the reference backdrop. Respect available space. No email dispatch.
 - Verify: Compare 358 × 288 and 358 × 220 reference panels. Check insets and inaccessible background controls.
+- Evidence: Compared independent static panels 8442 (358 × 288) and 8450 (358 × 220) over Login 7916 with FigCraft at 390 × 844. Widget tests verified single keyboard inset handling, scrolling and isolation of background gestures, focus and semantics. No email is sent.
+- Evidence: Rei accepted both panels, keyboard, scrolling and background isolation on POCO M7 Pro, including the Material Icons fallback and the 8450 scrim inferred from 8442 `swapOverlay`. Physical TalkBack: NOT VERIFIED (not part of the reported device checks).
+- Evidence: B01 formatting, analyzer, Git diff checks, 111 Flutter tests and both debug APK builds passed. No integration scenarios were available in Phase 1A. Laku Documentation Guard passed on `277c9d2`. PR #11 merged into `develop` as `3e39da178c74156ca9ff89176fd542ef8a50b848` with the reviewed tree.
 
 ### M03 — Main Screens UI
 
