@@ -5,18 +5,20 @@ v1.1 · 2026-12-27 · Documentation Root
 ## 1. Current Focus
 
 - Active Phase: Phase 1A
-- Active Milestone: M05 (Understanding & Discussion UI, next for read-only planning)
+- Active Milestone: None (M05 closed; M04 next for B04)
 - Active Tasks: None
-- Next Recommended Task: LAKU-020 (B03, TODO, unassigned, read-only planning only)
-- Demo First sequence: Rei selected B03 (M05, LAKU-020 through LAKU-023) next. M04 remains pending for B04. Priorities and dependencies are unchanged.
-- Pending Reviews: None
+- Next Recommended Task: LAKU-015 — Render Roadmap Overview (M04, B04, TODO, unassigned, implementation unauthorized). B04 planning has not started.
+- Demo First sequence: B03 (M05) completed after PR #13 merged as `0eecd4b`. M04 remains next for B04. Priorities and dependencies are unchanged.
+- Pending Reviews: None for B03; physical TalkBack NOT VERIFIED. B03 AG17 exception expired on batch completion.
 - Blockers: None
-- Implementation Approval: Rei approved Phase 1A, LAKU-005 and LAKU-006, B01 (LAKU-007 and LAKU-008) and B02 (LAKU-009 through LAKU-014). B03 implementation is NOT authorized.
-- Last Updated: 2026-12-29
+- Implementation Approval: Rei approved Phase 1A, LAKU-005 and LAKU-006, B01 (LAKU-007 and LAKU-008), B02 (LAKU-009 through LAKU-014) and B03 (LAKU-020 through LAKU-023), including PR #13 merge and B03 finalization. B04 is not authorized or assigned.
+- Last Updated: 2026-12-30
 
 M01 closed on 2026-12-29. Both entry points build, gallery isolation is verified, and Rei accepted the sample on device. LAKU-005 and LAKU-006 closed on 2026-12-29 after PR #9 and PR #10 respectively merged into `develop`. M02 closed on 2026-12-29 after Rei accepted all four authentication previews on POCO M7 Pro and PR #11 merged into `develop`.
 
-M03 closed on 2026-12-29 after PR #12 merged into `develop`. Rei confirmed the correct active tab and reachable final content in each of the five main previews on POCO M7 Pro. LAKU-001 through LAKU-014 are DONE: 14/40 implementation tasks, 9/32 prototype frames and 3/18 milestones complete (M01, M02, M03). Phase 1A remains active. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
+M03 closed on 2026-12-29 after PR #12 merged into `develop`. Rei confirmed the correct active tab and reachable final content in each of the five main previews on POCO M7 Pro.
+
+M05 closed on 2026-12-30 after PR #13 merged into `develop` as `0eecd4b`. Rei confirmed all grouped physical acceptance checks on POCO M7 Pro for LAKU-020 through LAKU-023: independent gallery access, Android Back, keyboard, scrolling, original answer consistency, read-only original during revision, inert actions and no crashes or overflow. LAKU-001 through LAKU-014 and LAKU-020 through LAKU-023 are DONE: 18/40 implementation tasks, 13/32 prototype frames (40.63%) and 4/18 milestones complete (M01, M02, M03, M05). The gallery has 14 entries including the theme sample. Physical TalkBack remains NOT VERIFIED. Phase 1A remains active. M04 remains next for B04; LAKU-015 is recommended, unassigned and not authorized. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
 
 The coordinator assigns tasks and maintains this summary. Rei coordinates until a permanent project manager is assigned. For concurrent assignments, list one row per active task under Active Tasks: `Task ID | Assignee | Status`. Each §5 task entry is authoritative for its status and evidence.
 
@@ -338,16 +340,21 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-020 — Render Understanding Answer
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-004
 - References: UF-04, L5 · FigCraft: 6289
+- Evidence: Format, analyzer and 291/291 Flutter tests passed; both debug APKs built. 6289 at 390×844: DEVIATION (K5 icon fallback, editor line wrap, 2 dp information offset). Eight widths, enlarged text, keyboard inset and inert actions verified; 14 registry entries include the theme sample (10 prior + 4 B03). Rei confirmed grouped POCO M7 Pro acceptance. Physical TalkBack NOT VERIFIED.
+- Evidence: Application commit `d1d08c6` via PR #13, merged into `develop` as `0eecd4b`; merge tree matches reviewed tree and Documentation Guard passed. M05 closes: original answer is consistent across all four independent previews. B03 AG17 exception expired.
 - Accept: Show the IP conflict question, guidance, editor, draft indicator, static count, question minimum and Kirim Jawaban. No scoring.
 - Verify: Check long prompt wrapping and editor clearance.
 
 #### LAKU-021 — Render Submitted Answer
 
-- Status: TODO
+- Status: DONE
+- Evidence: Format, analyzer and 291/291 tests passed; both debug APKs built. 6430 at 390×844: PASS for native CustomPainter medal (local 5628 geometry, no imported assets), timestamp, shared response, wrapping and button order; K5 back icon. Rei confirmed grouped POCO M7 Pro acceptance, original answer consistency and gallery return. Physical TalkBack NOT VERIFIED. PR #13 merged as `0eecd4b`.
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-020
 - References: UF-04, L6 · FigCraft: 6430
@@ -356,7 +363,9 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-022 — Render Understanding Discussion
 
-- Status: TODO
+- Status: DONE
+- Evidence: Format, analyzer and 291/291 tests passed; both debug APKs built. 6471 at 390×844: DEVIATION (K5 icons, line breaks, Nadia 4 dp higher). Both replies, four disabled 48 dp controls and final action reachable including 320×568 at 2×. Rei confirmed grouped POCO M7 Pro acceptance, final participant, controls, scrolling and independent gallery access. Physical TalkBack NOT VERIFIED. PR #13 merged as `0eecd4b`.
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-021
 - References: UF-04, L6 · FigCraft: 6471
@@ -365,7 +374,9 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-023 — Render Reflection Revision
 
-- Status: TODO
+- Status: DONE
+- Evidence: 6512 at 390×844: DEVIATION (K5 icons, original card 4 dp taller). Separate editable note, read-only original, static count and keyboard clearance verified through 2×. Format, analyzer and 291/291 tests passed, including 320×568 and 600×568; both debug APKs built and normal entry point isolation checked. Rei confirmed grouped POCO M7 Pro acceptance, revision separation, temporary editing, keyboard, scrolling, inert actions and gallery return. Physical TalkBack NOT VERIFIED. PR #13 merged as `0eecd4b`.
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-020, LAKU-021
 - References: UF-04, L5 · FigCraft: 6512
