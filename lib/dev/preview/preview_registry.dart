@@ -9,6 +9,10 @@ import '../../features/home/views/home_screen.dart';
 import '../../features/profile/views/profile_screen.dart';
 import '../../features/project/views/project_screen.dart';
 import '../../features/roadmap/views/explore_screen.dart';
+import '../../features/roadmap/views/roadmap_overview_screen.dart';
+import '../../features/roadmap/views/roadmap_screen.dart';
+import '../../features/roadmap/views/node_detail_screen.dart';
+import '../../features/learning/views/learning_material_screen.dart';
 import '../../features/understanding/views/understanding_answer_screen.dart';
 import '../../features/understanding/views/submitted_answer_screen.dart';
 import '../../features/understanding/views/understanding_discussion_screen.dart';
@@ -130,6 +134,47 @@ PreviewRegistry createPreviewRegistry() => PreviewRegistry([
           destination: MainDestination.profile,
           header: ProfileHeader(),
           content: ProfileScreen(),
+        ),
+      ),
+    ],
+  ),
+  PreviewCategory(
+    id: 'roadmap',
+    name: 'Roadmap',
+    entries: [
+      (
+        id: '3852',
+        name: 'Ikhtisar jalur',
+        builder: (_) => const RoadmapOverviewScreen(),
+      ),
+      (
+        id: '3855',
+        name: 'Peta kompetensi',
+        builder: (_) => const RoadmapScreen(),
+      ),
+      (
+        id: '3858',
+        name: 'Detail kompetensi',
+        builder: (_) => const NodeDetailScreen(),
+      ),
+    ],
+  ),
+  PreviewCategory(
+    id: 'learning',
+    name: 'Pembelajaran',
+    entries: [
+      (
+        id: '3861',
+        name: 'Materi 60%',
+        builder: (_) => const LearningMaterialScreen(
+          variant: LearningMaterialVariant.readingIpv4,
+        ),
+      ),
+      (
+        id: '3864',
+        name: 'Materi 80%',
+        builder: (_) => const LearningMaterialScreen(
+          variant: LearningMaterialVariant.privatePublicIp,
         ),
       ),
     ],
