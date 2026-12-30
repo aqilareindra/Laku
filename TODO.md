@@ -5,13 +5,13 @@ v1.1 · 2026-12-27 · Documentation Root
 ## 1. Current Focus
 
 - Active Phase: Phase 1A
-- Active Milestone: None (M05 closed; M04 next for B04)
-- Active Tasks: None
-- Next Recommended Task: LAKU-015 — Render Roadmap Overview (M04, B04, TODO, unassigned, implementation unauthorized). B04 planning has not started.
-- Demo First sequence: B03 (M05) completed after PR #13 merged as `0eecd4b`. M04 remains next for B04. Priorities and dependencies are unchanged.
-- Pending Reviews: None for B03; physical TalkBack NOT VERIFIED. B03 AG17 exception expired on batch completion.
-- Blockers: None
-- Implementation Approval: Rei approved Phase 1A, LAKU-005 and LAKU-006, B01 (LAKU-007 and LAKU-008), B02 (LAKU-009 through LAKU-014) and B03 (LAKU-020 through LAKU-023), including PR #13 merge and B03 finalization. B04 is not authorized or assigned.
+- Active Milestone: M04 (B04)
+- Active Tasks: LAKU-015–LAKU-019, Rei, PENDING_REVIEW
+- Next Recommended Task: Stage A PR #14 review and CI verification; Stage B merge follows explicit Rei authorization.
+- Demo First sequence: B04 physical acceptance completed on POCO M7 Pro, including corrected LAKU-017 ordering. Stage A commit, push and PR completed. Do not start B05.
+- Pending Reviews: PR #14 for LAKU-015–LAKU-019; physical TalkBack remains NOT VERIFIED.
+- Blockers: None.
+- Implementation Approval: Rei explicitly authorized Stage A on 2026-12-30 for final review, selective application staging, commit, normal push and non-draft PR to develop. PR merge is not authorized. Documentation remains separate and uncommitted.
 - Last Updated: 2026-12-30
 
 M01 closed on 2026-12-29. Both entry points build, gallery isolation is verified, and Rei accepted the sample on device. LAKU-005 and LAKU-006 closed on 2026-12-29 after PR #9 and PR #10 respectively merged into `develop`. M02 closed on 2026-12-29 after Rei accepted all four authentication previews on POCO M7 Pro and PR #11 merged into `develop`.
@@ -291,46 +291,56 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-015 — Render Roadmap Overview
 
-- Status: TODO
+- Status: PENDING_REVIEW
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-004
 - References: UF-03, L6 · FigCraft: 3852
+- Evidence: `RoadmapOverviewScreen` implemented with static preview, gallery access and widget tests. Physical acceptance by Rei on POCO M7 Pro completed on 2026-12-30 for 3852. Application commit `247c8b2` pushed; PR #14 open targeting develop. Physical TalkBack NOT VERIFIED.
 - Accept: Show Jaringan level, duration, modules, skills, prerequisites, certificate conditions and Lanjut Belajar without main navigation.
 - Verify: Inspect hierarchy and reach the final action by scrolling.
 
 #### LAKU-016 — Build Roadmap Visual Components
 
-- Status: TODO
+- Status: PENDING_REVIEW
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-004
 - References: DEP6–DEP7, L7 · Component sources: 3855
+- Evidence: Reusable roadmap components implemented for four node states with separate connector painter and contrast tests. Physical acceptance on POCO M7 Pro completed by Rei on 2026-12-30. Application commit `247c8b2`; PR #14 open. Physical TalkBack NOT VERIFIED.
 - Accept: Render reusable nodes and verified states for locked, available, in-progress and completed competencies. Separate connector drawing from labels and controls.
 - Verify: Inspect each state, label contrast and solid sequence versus dashed prerequisite lines.
 
 #### LAKU-017 — Render Static Roadmap Canvas
 
-- Status: TODO
+- Status: PENDING_REVIEW
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-009, LAKU-016
 - References: DEP6–DEP7, L7 · FigCraft: 3855
+- Evidence: Static roadmap canvas implemented with corrected final sequence `Pemecahan masalah → Tantangan akhir → Proyek akhir: LAN → Ujian akhir → Sertifikat Jaringan → Akhir jalur Jaringan`. Physical acceptance by Rei on POCO M7 Pro completed on 2026-12-30 for 3855, including corrected ordering and connector endpoints. Application commit `247c8b2`; PR #14 open. Physical TalkBack NOT VERIFIED.
 - Accept: Use Stack, Positioned and CustomPainter with map-space coordinates separate from node content and paths. Keep Roadmap active and gestures deferred.
 - Verify: Compare initial viewport, connector endpoints and clipping. Optional gallery-only full map if source is complete.
 
 #### LAKU-018 — Preview Competency Node Detail
 
-- Status: TODO
+- Status: PENDING_REVIEW
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-017
 - References: UF-03, L7 · FigCraft: 3858
+- Evidence: Competency node detail modal implemented over reused roadmap with isolated background. Physical acceptance by Rei on POCO M7 Pro completed on 2026-12-30 for 3858. Application commit `247c8b2`; PR #14 open. Physical TalkBack NOT VERIFIED.
 - Accept: Show Alamat IP over the reused map with status, objective, prerequisites, duration, counts, close and continue controls.
 - Verify: Check backdrop, blocked background and single bottom inset.
 
 #### LAKU-019 — Render Learning Material Variants
 
-- Status: TODO
+- Status: PENDING_REVIEW
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-004
 - References: UF-03, L4, control 5267 · FigCraft: 3861, 3864
+- Evidence: Independent 60% and 80% gallery previews share one scrolling article layout; product controls remain inert. Rei accepted both frames on POCO M7 Pro on 2026-12-30. Physical TalkBack NOT VERIFIED. Application commit `247c8b2`; PR #14 open.
 - Accept: Share one scrolling article layout. Show 60% with Mulai Kuis disabled and 80% with 5265 disabled and 5267 labeled Mulai Uji Pemahaman. Keep completion independent of read percentage.
 - Verify: Inspect both previews, article end and action reachability without fixed article height.
 
