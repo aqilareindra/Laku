@@ -1,24 +1,26 @@
-# Laku — Development TODO
+﻿# Laku — Development TODO
 
 v1.1 · 2026-12-27 · Documentation Root
 
 ## 1. Current Focus
 
 - Active Phase: Phase 1A
-- Active Milestone: M04 (B04)
-- Active Tasks: LAKU-015–LAKU-019, Rei, PENDING_REVIEW
-- Next Recommended Task: Stage A PR #14 review and CI verification; Stage B merge follows explicit Rei authorization.
-- Demo First sequence: B04 physical acceptance completed on POCO M7 Pro, including corrected LAKU-017 ordering. Stage A commit, push and PR completed. Do not start B05.
-- Pending Reviews: PR #14 for LAKU-015–LAKU-019; physical TalkBack remains NOT VERIFIED.
+- Active Milestone: M06 (B05)
+- Active Tasks: None; B05 LAKU-024–LAKU-029 remains TODO, unassigned and unauthorized.
+- Next Recommended Task: LAKU-024 — Render Quiz Introduction (M06, B05), pending explicit task authorization.
+- Demo First sequence: B04 (M04) completed after PR #14 merged into `develop` as `863f43b`. Do not start B05 without explicit authorization.
+- Pending Reviews: Physical TalkBack remains NOT VERIFIED.
 - Blockers: None.
-- Implementation Approval: Rei explicitly authorized Stage A on 2026-12-30 for final review, selective application staging, commit, normal push and non-draft PR to develop. PR merge is not authorized. Documentation remains separate and uncommitted.
+- Implementation Approval: Rei authorized B04 Stage B on 2026-12-30. M04 is closed; B05 remains unauthorized. Documentation is synchronized on `docs`.
 - Last Updated: 2026-12-30
 
 M01 closed on 2026-12-29. Both entry points build, gallery isolation is verified, and Rei accepted the sample on device. LAKU-005 and LAKU-006 closed on 2026-12-29 after PR #9 and PR #10 respectively merged into `develop`. M02 closed on 2026-12-29 after Rei accepted all four authentication previews on POCO M7 Pro and PR #11 merged into `develop`.
 
 M03 closed on 2026-12-29 after PR #12 merged into `develop`. Rei confirmed the correct active tab and reachable final content in each of the five main previews on POCO M7 Pro.
 
-M05 closed on 2026-12-30 after PR #13 merged into `develop` as `0eecd4b`. Rei confirmed all grouped physical acceptance checks on POCO M7 Pro for LAKU-020 through LAKU-023: independent gallery access, Android Back, keyboard, scrolling, original answer consistency, read-only original during revision, inert actions and no crashes or overflow. LAKU-001 through LAKU-014 and LAKU-020 through LAKU-023 are DONE: 18/40 implementation tasks, 13/32 prototype frames (40.63%) and 4/18 milestones complete (M01, M02, M03, M05). The gallery has 14 entries including the theme sample. Physical TalkBack remains NOT VERIFIED. Phase 1A remains active. M04 remains next for B04; LAKU-015 is recommended, unassigned and not authorized. Every subsequent task still requires Rei’s explicit task authorization; this file grants no permission.
+M05 closed on 2026-12-30 after PR #13 merged into `develop` as `0eecd4b`. Rei confirmed all grouped physical acceptance checks on POCO M7 Pro for LAKU-020 through LAKU-023: independent gallery access, Android Back, keyboard, scrolling, original answer consistency, read-only original during revision, inert actions and no crashes or overflow. LAKU-001 through LAKU-014 and LAKU-020 through LAKU-023 are DONE: 18/40 implementation tasks, 13/32 prototype frames (40.63%) and 4/18 milestones complete (M01, M02, M03, M05). The gallery has 14 entries including the theme sample. Physical TalkBack remains NOT VERIFIED. Phase 1A remains active.
+
+M04 closed on 2026-12-30 after PR #14 merged into `develop` as `863f43b`. LAKU-015 through LAKU-019 are DONE: 23/40 implementation tasks, 18/32 prototype frames (56.25%) and 5/18 milestones complete (M01, M02, M03, M04, M05). The gallery has 19 entries including the theme sample. Phase 1A remains active. B05 (M06, LAKU-024 through LAKU-029) is TODO, unassigned and unauthorized; every subsequent task still requires Rei's explicit authorization. Physical TalkBack remains NOT VERIFIED. The B04-only AG17 exception expired on batch completion.
 
 The coordinator assigns tasks and maintains this summary. Rei coordinates until a permanent project manager is assigned. For concurrent assignments, list one row per active task under Active Tasks: `Task ID | Assignee | Status`. Each §5 task entry is authoritative for its status and evidence.
 
@@ -291,7 +293,7 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-015 — Render Roadmap Overview
 
-- Status: PENDING_REVIEW
+- Status: DONE
 - Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-004
@@ -302,7 +304,7 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-016 — Build Roadmap Visual Components
 
-- Status: PENDING_REVIEW
+- Status: DONE
 - Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-004
@@ -313,7 +315,7 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-017 — Render Static Roadmap Canvas
 
-- Status: PENDING_REVIEW
+- Status: DONE
 - Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-009, LAKU-016
@@ -324,7 +326,7 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-018 — Preview Competency Node Detail
 
-- Status: PENDING_REVIEW
+- Status: DONE
 - Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-017
@@ -335,7 +337,7 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-019 — Render Learning Material Variants
 
-- Status: PENDING_REVIEW
+- Status: DONE
 - Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-004
@@ -590,3 +592,4 @@ Planning only. After the internal demo, review lecturer feedback with Rei. Ident
 - Phase 2 — Backend Foundation. Validate candidates through proofs of concept before stack selection.
 - Phase 3 — System Integration. Connect approved services through repository contracts.
 - Phase 4 — Production Readiness. Review security, performance, testing and release preparation.
+
