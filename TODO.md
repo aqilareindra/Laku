@@ -298,7 +298,7 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 - Priority: P1
 - Depends on: LAKU-004
 - References: UF-03, L6 · FigCraft: 3852
-- Evidence: `RoadmapOverviewScreen` implemented with static preview, gallery access and widget tests. Physical acceptance by Rei on POCO M7 Pro completed on 2026-12-30 for 3852. Application commit `247c8b2` pushed; PR #14 open targeting develop. Physical TalkBack NOT VERIFIED.
+- Evidence: `RoadmapOverviewScreen` implemented with static preview, gallery access and widget tests. Physical acceptance by Rei on POCO M7 Pro completed on 2026-12-30 for 3852. Application commit `247c8b2` pushed; PR #14 merged into `develop` as `863f43b`. Physical TalkBack NOT VERIFIED.
 - Accept: Show Jaringan level, duration, modules, skills, prerequisites, certificate conditions and Lanjut Belajar without main navigation.
 - Verify: Inspect hierarchy and reach the final action by scrolling.
 
