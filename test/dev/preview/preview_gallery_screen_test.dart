@@ -43,6 +43,30 @@ void main() {
       expect(entry.hitTestable(), findsOneWidget);
     });
   }
+  for (final (id, marker) in [
+    ('3852', 'Jalur belajar'),
+    ('3855', 'Posisi saya'),
+    ('3858', 'Sedang dipelajari'),
+    ('3861', 'Membaca alamat IPv4'),
+    ('3864', 'IP privat dan publik'),
+  ]) {
+    testWidgets('opens B04 preview $id independently and returns', (
+      tester,
+    ) async {
+      await tester.pumpWidget(const PreviewGalleryApp());
+      final entry = find.text('ID: $id');
+      await tester.scrollUntilVisible(entry, 120);
+      await tester.pumpAndSettle();
+      await tester.tap(entry);
+      await tester.pumpAndSettle();
+      expect(find.text(marker), findsWidgets);
+      expect(find.text('Galeri pratinjau'), findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('ID: $id').hitTestable(), findsOneWidget);
+    });
+  }
+
   for (final (id, variant) in [
     ('8442', PasswordRecoveryVariant.requestLink),
     ('8450', PasswordRecoveryVariant.checkEmail),

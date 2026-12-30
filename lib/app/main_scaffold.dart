@@ -21,12 +21,17 @@ class MainScaffold extends StatelessWidget {
     required this.header,
     required this.content,
     this.floatingActionButton,
+    this.boundedContent = false,
   });
 
   final MainDestination destination;
   final Widget header;
   final Widget content;
   final Widget? floatingActionButton;
+
+  /// Opt-in mode for a non-scrolling header above a content that manages its
+  /// own viewport (frame 3855 map and 3861/3864 article layouts).
+  final bool boundedContent;
 
   @override
   Widget build(BuildContext context) {
@@ -98,20 +103,27 @@ class MainScaffold extends StatelessWidget {
                 ],
               ),
             Expanded(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(
-                  margin,
-                  0,
-                  margin,
-                  floatingActionButton == null
-                      ? LakuSpacing.s16
-                      : LakuSpacing.s80,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [header, content],
-                ),
-              ),
+              child: boundedContent
+                  ? Column(
+                      children: [
+                        header,
+                        Expanded(child: content),
+                      ],
+                    )
+                  : SingleChildScrollView(
+                      padding: EdgeInsets.fromLTRB(
+                        margin,
+                        0,
+                        margin,
+                        floatingActionButton == null
+                            ? LakuSpacing.s16
+                            : LakuSpacing.s80,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [header, content],
+                      ),
+                    ),
             ),
           ],
         ),
