@@ -9,6 +9,10 @@ import '../../features/home/views/home_screen.dart';
 import '../../features/profile/views/profile_screen.dart';
 import '../../features/project/views/project_screen.dart';
 import '../../features/roadmap/views/explore_screen.dart';
+import '../../features/understanding/views/understanding_answer_screen.dart';
+import '../../features/understanding/views/submitted_answer_screen.dart';
+import '../../features/understanding/views/understanding_discussion_screen.dart';
+import '../../features/understanding/views/reflection_revision_screen.dart';
 import 'theme_sample.dart';
 
 typedef PreviewEntry = ({String id, String name, WidgetBuilder builder});
@@ -127,6 +131,32 @@ PreviewRegistry createPreviewRegistry() => PreviewRegistry([
           header: ProfileHeader(),
           content: ProfileScreen(),
         ),
+      ),
+    ],
+  ),
+  PreviewCategory(
+    id: 'understanding',
+    name: 'Uji Pemahaman',
+    entries: [
+      (
+        id: '6289',
+        name: 'Jawab pertanyaan',
+        builder: (_) => const UnderstandingAnswerScreen(),
+      ),
+      (
+        id: '6430',
+        name: 'Jawaban terkirim',
+        builder: (_) => const SubmittedAnswerScreen(),
+      ),
+      (
+        id: '6471',
+        name: 'Diskusi jawaban',
+        builder: (_) => const UnderstandingDiscussionScreen(),
+      ),
+      (
+        id: '6512',
+        name: 'Revisi pemahaman',
+        builder: (_) => const ReflectionRevisionScreen(),
       ),
     ],
   ),

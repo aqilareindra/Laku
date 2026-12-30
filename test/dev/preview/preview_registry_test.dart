@@ -11,9 +11,18 @@ void main() {
         'design',
         'auth',
         'main',
+        'understanding',
+      ]);
+      final understanding = categories.last;
+      expect(understanding.name, 'Uji Pemahaman');
+      expect(understanding.entries.map((e) => (e.id, e.name)), [
+        ('6289', 'Jawab pertanyaan'),
+        ('6430', 'Jawaban terkirim'),
+        ('6471', 'Diskusi jawaban'),
+        ('6512', 'Revisi pemahaman'),
       ]);
       expect(categories.singleWhere((c) => c.id == 'main').name, 'Layar utama');
-      expect(categories.expand((c) => c.entries), hasLength(10));
+      expect(categories.expand((c) => c.entries), hasLength(14));
       final design = categories.first;
       expect(design.name, 'Sistem desain');
       expect(design.entries.single.id, 'theme');

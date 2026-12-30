@@ -23,6 +23,26 @@ Future<void> openSample(WidgetTester tester) async {
 }
 
 void main() {
+  for (final (id, marker) in [
+    ('6289', 'Kirim Jawaban'),
+    ('6430', 'Lihat Diskusi'),
+    ('6471', 'Nadia Putri'),
+    ('6512', 'Simpan Revisi'),
+  ]) {
+    testWidgets('opens $id independently and returns', (tester) async {
+      await tester.pumpWidget(const PreviewGalleryApp());
+      final entry = find.text('ID: $id');
+      await tester.scrollUntilVisible(entry, 120);
+      await tester.pumpAndSettle();
+      await tester.tap(entry);
+      await tester.pumpAndSettle();
+      expect(find.text(marker), findsOneWidget);
+      expect(find.text('Galeri pratinjau'), findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(entry.hitTestable(), findsOneWidget);
+    });
+  }
   for (final (id, variant) in [
     ('8442', PasswordRecoveryVariant.requestLink),
     ('8450', PasswordRecoveryVariant.checkEmail),
