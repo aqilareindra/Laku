@@ -309,7 +309,7 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 - Priority: P1
 - Depends on: LAKU-004
 - References: DEP6–DEP7, L7 · Component sources: 3855
-- Evidence: Reusable roadmap components implemented for four node states with separate connector painter and contrast tests. Physical acceptance on POCO M7 Pro completed by Rei on 2026-12-30. Application commit `247c8b2`; PR #14 open. Physical TalkBack NOT VERIFIED.
+- Evidence: Reusable roadmap components implemented for four node states with separate connector painter and contrast tests. Physical acceptance on POCO M7 Pro completed by Rei on 2026-12-30. Application commit `247c8b2`; PR #14 merged into `develop` as `863f43b`. Physical TalkBack NOT VERIFIED.
 - Accept: Render reusable nodes and verified states for locked, available, in-progress and completed competencies. Separate connector drawing from labels and controls.
 - Verify: Inspect each state, label contrast and solid sequence versus dashed prerequisite lines.
 
@@ -320,7 +320,7 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 - Priority: P1
 - Depends on: LAKU-009, LAKU-016
 - References: DEP6–DEP7, L7 · FigCraft: 3855
-- Evidence: Static roadmap canvas implemented with corrected final sequence `Pemecahan masalah → Tantangan akhir → Proyek akhir: LAN → Ujian akhir → Sertifikat Jaringan → Akhir jalur Jaringan`. Physical acceptance by Rei on POCO M7 Pro completed on 2026-12-30 for 3855, including corrected ordering and connector endpoints. Application commit `247c8b2`; PR #14 open. Physical TalkBack NOT VERIFIED.
+- Evidence: Static roadmap canvas implemented with corrected final sequence `Pemecahan masalah → Tantangan akhir → Proyek akhir: LAN → Ujian akhir → Sertifikat Jaringan → Akhir jalur Jaringan`. Physical acceptance by Rei on POCO M7 Pro completed on 2026-12-30 for 3855, including corrected ordering and connector endpoints. Application commit `247c8b2`; PR #14 merged into `develop` as `863f43b`. Physical TalkBack NOT VERIFIED.
 - Accept: Use Stack, Positioned and CustomPainter with map-space coordinates separate from node content and paths. Keep Roadmap active and gestures deferred.
 - Verify: Compare initial viewport, connector endpoints and clipping. Optional gallery-only full map if source is complete.
 
@@ -331,7 +331,7 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 - Priority: P1
 - Depends on: LAKU-017
 - References: UF-03, L7 · FigCraft: 3858
-- Evidence: Competency node detail modal implemented over reused roadmap with isolated background. Physical acceptance by Rei on POCO M7 Pro completed on 2026-12-30 for 3858. Application commit `247c8b2`; PR #14 open. Physical TalkBack NOT VERIFIED.
+- Evidence: Competency node detail modal implemented over reused roadmap with isolated background. Physical acceptance by Rei on POCO M7 Pro completed on 2026-12-30 for 3858. Application commit `247c8b2`; PR #14 merged into `develop` as `863f43b`. Physical TalkBack NOT VERIFIED.
 - Accept: Show Alamat IP over the reused map with status, objective, prerequisites, duration, counts, close and continue controls.
 - Verify: Check backdrop, blocked background and single bottom inset.
 
@@ -342,7 +342,7 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 - Priority: P1
 - Depends on: LAKU-004
 - References: UF-03, L4, control 5267 · FigCraft: 3861, 3864
-- Evidence: Independent 60% and 80% gallery previews share one scrolling article layout; product controls remain inert. Rei accepted both frames on POCO M7 Pro on 2026-12-30. Physical TalkBack NOT VERIFIED. Application commit `247c8b2`; PR #14 open.
+- Evidence: Independent 60% and 80% gallery previews share one scrolling article layout; product controls remain inert. Rei accepted both frames on POCO M7 Pro on 2026-12-30. Physical TalkBack NOT VERIFIED. Application commit `247c8b2`; PR #14 merged into `develop` as `863f43b`.
 - Accept: Share one scrolling article layout. Show 60% with Mulai Kuis disabled and 80% with 5265 disabled and 5267 labeled Mulai Uji Pemahaman. Keep completion independent of read percentage.
 - Verify: Inspect both previews, article end and action reachability without fixed article height.
 
