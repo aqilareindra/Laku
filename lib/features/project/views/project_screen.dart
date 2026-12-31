@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/laku_colors.dart';
 import '../../../core/theme/laku_dimensions.dart';
+import '../../../shared/widgets/preview_button.dart';
 import '../models/challenge_preview.dart';
 
 class ProjectHeader extends StatelessWidget {
@@ -15,8 +16,12 @@ class ProjectHeader extends StatelessWidget {
   }
 }
 
+enum ProjectVariant { locked, available }
+
 class ProjectScreen extends StatelessWidget {
-  const ProjectScreen({super.key});
+  const ProjectScreen({super.key, this.variant = ProjectVariant.locked});
+
+  final ProjectVariant variant;
 
   static const challenges = [
     ChallengePreview(
@@ -52,6 +57,7 @@ class ProjectScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final available = variant == ProjectVariant.available;
     final tinted = theme.textTheme.apply(
       bodyColor: colors.onPrimaryContainer,
       displayColor: colors.onPrimaryContainer,
@@ -161,7 +167,9 @@ class ProjectScreen extends StatelessWidget {
                     width: 24,
                     height: 24,
                     child: Icon(
-                      Icons.lock_outline,
+                      available
+                          ? Icons.check_circle_outline
+                          : Icons.lock_outline,
                       size: 22,
                       color: colors.primary,
                     ),
@@ -171,17 +179,33 @@ class ProjectScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Terkunci', style: tinted.labelLarge),
-                        const SizedBox(height: 2),
                         Text(
-                          'Selesaikan seluruh kompetensi Jaringan.',
-                          style: tinted.bodyMedium,
+                          available ? 'Tersedia' : 'Terkunci',
+                          style: tinted.labelLarge,
                         ),
+                        if (!available) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            'Selesaikan seluruh kompetensi Jaringan.',
+                            style: tinted.bodyMedium,
+                          ),
+                        ],
                       ],
                     ),
                   ),
                 ],
               ),
+              if (available) ...[
+                const SizedBox(height: LakuSpacing.s16),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: PreviewButton(
+                    label: 'Mulai Proyek',
+                    expanded: false,
+                    minWidth: 156,
+                  ),
+                ),
+              ],
             ],
           ),
         ),

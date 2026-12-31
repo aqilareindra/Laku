@@ -12,15 +12,20 @@ void main() {
         'auth',
         'main',
         'roadmap',
+        'project',
         'learning',
         'understanding',
         'quiz',
       ]);
       expect(categories.singleWhere((c) => c.id == 'main').name, 'Layar utama');
       final entries = categories.expand((c) => c.entries);
-      expect(entries, hasLength(26));
-      expect(entries.where((e) => int.tryParse(e.id) != null), hasLength(25));
-      expect(entries.map((e) => e.id).toSet(), hasLength(26));
+      expect(entries, hasLength(28));
+      expect(entries.where((e) => int.tryParse(e.id) != null), hasLength(27));
+      expect(entries.map((e) => e.id).toSet(), hasLength(28));
+      expect(
+        categories.singleWhere((c) => c.id == 'project').entries.single.id,
+        '8814',
+      );
       final understanding = categories.singleWhere(
         (c) => c.id == 'understanding',
       );
@@ -52,6 +57,7 @@ void main() {
         ('3852', 'Ikhtisar jalur'),
         ('3855', 'Peta kompetensi'),
         ('3858', 'Detail kompetensi'),
+        ('7560', 'Roadmap selesai'),
       ]);
       final design = categories.first;
       expect(design.name, 'Sistem desain');
