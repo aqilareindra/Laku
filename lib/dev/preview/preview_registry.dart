@@ -10,6 +10,7 @@ import '../../features/profile/views/profile_screen.dart';
 import '../../features/project/views/project_screen.dart';
 import '../../features/roadmap/views/explore_screen.dart';
 import '../../features/roadmap/views/roadmap_overview_screen.dart';
+import '../../features/roadmap/views/roadmap_completion_screen.dart';
 import '../../features/roadmap/views/roadmap_screen.dart';
 import '../../features/roadmap/views/node_detail_screen.dart';
 import '../../features/learning/views/competency_completion_screen.dart';
@@ -162,6 +163,26 @@ PreviewRegistry createPreviewRegistry() => PreviewRegistry([
         id: '3858',
         name: 'Detail kompetensi',
         builder: (_) => const NodeDetailScreen(),
+      ),
+      (
+        id: '7560',
+        name: 'Roadmap selesai',
+        builder: (_) => const RoadmapCompletionScreen(),
+      ),
+    ],
+  ),
+  PreviewCategory(
+    id: 'project',
+    name: 'Proyek',
+    entries: [
+      (
+        id: '8814',
+        name: 'Proyek tersedia',
+        builder: (_) => const MainScaffold(
+          destination: MainDestination.project,
+          header: ProjectHeader(),
+          content: ProjectScreen(variant: ProjectVariant.available),
+        ),
       ),
     ],
   ),

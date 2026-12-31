@@ -56,6 +56,7 @@ void main() {
     ('6118', 'Kuis IP Address belum lulus'),
     ('6174', 'Mengapa 192.168.1.10 benar?'),
     ('6553', 'IP Address selesai'),
+    ('7560', '10 dari 10 kompetensi wajib selesai'),
   ]) {
     testWidgets('opens roadmap or quiz preview $id independently and returns', (
       tester,
