@@ -1,6 +1,6 @@
 # Panduan setup tim Laku
 
-Panduan pendamping per 28 Desember 2026. Acuan tim adalah [AGENTS.md v1.1](AGENTS.md), [pubspec.yaml](https://github.com/aqilareindra/Laku/blob/febd49f/pubspec.yaml) dan Rulesets Laku. Panduan ini melengkapi tujuh dokumen inti. Implementasi Flutter memerlukan persetujuan eksplisit.
+Panduan pendamping per 28 Desember 2026. Acuan tim adalah panduan resmi [AGENTS.md](AGENTS.md) yang berlaku, [pubspec.yaml](https://github.com/aqilareindra/Laku/blob/febd49f/pubspec.yaml) dan Rulesets Laku. Panduan ini melengkapi tujuh dokumen inti. Implementasi Flutter memerlukan persetujuan eksplisit.
 
 ## Pilih sesuai peran
 
@@ -69,7 +69,7 @@ Buka sesi baru OpenCode dari Laku dalam Plan mode. Kirim pesan berikut.
 
 > Sebelum memakai tools, sebutkan versi instruksi awal dan ringkas AG7 serta AG56. Tandai UNKNOWN jika tidak tersedia. Setelah itu cek lokasi worktree docs lewat git worktree list, cocokkan sumber di opencode.json dan baca hanya Current Focus dari `TODO.md` di worktree docs. Laporkan hasil dalam Bahasa Indonesia. Jangan edit, menjalankan Flutter, atau memulai tugas.
 
-Harapkan instruksi v1.1 dan lokasi fisik Laku-Docs. Jika sumber awal berbeda, cek konfigurasi dan worktree sebelum lanjut. Jangan arahkan ke draft. Uji akses FigCraft MCP di mesin masing-masing sebelum tugas visual. Jangan commit konfigurasi MCP.
+Pastikan versi instruksi yang dimuat sesuai dengan versi panduan resmi `AGENTS.md` di Documentation Root (Laku-Docs) yang sudah tersinkronisasi. Jika sumber awal berbeda, cek konfigurasi dan worktree sebelum lanjut. Jangan arahkan ke draft. Uji akses FigCraft MCP di mesin masing-masing sebelum tugas visual. Jangan commit konfigurasi MCP.
 
 ## Alur kerja saat tugas disetujui
 
