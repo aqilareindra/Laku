@@ -143,6 +143,13 @@ void main() {
           } else {
             expect(find.byIcon(Icons.check), findsNWidgets(3));
             expect(find.text('10 dari 10 selesai'), findsOneWidget);
+            final prerequisites = find.text(
+              'Proyek disetujui • Email terverifikasi',
+            );
+            expect(prerequisites, findsOneWidget);
+            await tester.ensureVisible(prerequisites);
+            await tester.pump();
+            expect(prerequisites.hitTestable(), findsOneWidget);
             expect(find.text('40 soal'), findsOneWidget);
             expect(find.text('60 menit'), findsOneWidget);
             expect(find.text('80%'), findsOneWidget);

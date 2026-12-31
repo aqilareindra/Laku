@@ -47,6 +47,11 @@ class ExamIntroductionScreen extends StatelessWidget {
         ),
         const SizedBox(height: 7),
         const _Prerequisites(),
+        const SizedBox(height: 8),
+        Text(
+          'Proyek disetujui • Email terverifikasi',
+          style: t.textTheme.bodyMedium?.copyWith(color: c.onSurfaceVariant),
+        ),
         const SizedBox(height: 16),
         Text('Ketentuan', style: t.textTheme.titleMedium),
         const SizedBox(height: 5),
