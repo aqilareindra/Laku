@@ -1,6 +1,6 @@
 # Laku | OpenCode project instructions
 
-v1.1 · 2026-12-27 · Documentation Root
+v1.2 · 2027-01-01 · Documentation Root
 
 **Implementation gate.** Stay in documentation and review mode until Rei explicitly authorizes Flutter implementation after documentation review.
 A task list, an installed guide, or a previous plan alone cannot open this gate. After approval, follow the active phase and authorized task.
@@ -43,18 +43,23 @@ A task list, an installed guide, or a previous plan alone cannot open this gate.
 
 - **AG10** Search by heading, decision ID, frame ID or symbol. Read surrounding constraints and exceptions.
 - **AG11** Avoid full scans, repeated audits, raw logs and code dumps. Reread only for a concrete reason, such as changed or lost context.
-- **AG12** After compaction or session changes, reconcile the handover with tasks, Git, code, tests and specifications. Flag stale or conflicting context before editing (AG5).
+- **AG12** After compaction, interruption or session changes, reconcile the handover with current tasks, Git, code, tests and applicable specifications (AG58). Preserve verified progress and valid approvals within their original scope (AG13). Recheck changed, missing or conflicting evidence. Flag material discrepancies before affected edits (AG5). Resume authorized work without repeating completed steps or requesting unchanged approvals.
 
 ## 3. Execute approved work
 
 - **AG13** Use risk and task scope to decide when to ask. Reuse existing approval for routine steps within that task.
 - **AG14** Use Plan mode for read-only inspection, audits, diagnosis and complex or uncertain plans.
-  Use a lightweight model for simple audits and GPT-Astra-6.3 for development when available. Use Build only for authorized changes.
+  Use a lightweight model for simple audits and GPT-Astra-6.3 for development when available. Use Build for authorized implementation, including necessary inspection, diagnosis and verification.
+  Respect active mode restrictions and platform permissions. Verify capability limitations before reporting them (AG19).
 - **AG15** Confirm scope and acceptance criteria, inspect relevant code and design, resolve approval needs, implement, verify, update progress and report.
 - **AG16** Keep one independently testable outcome per task. Group small changes that serve that outcome.
-- **AG17** Default to one task per agent or assignment. Independent authorized tasks may run in parallel. Confirm DONE and evidence for each direct dependency before starting. Pause dependent work on blockers. Batches require explicit approval. Verify each task before the next.
+- **AG17** Default to one task per agent or assignment. Delegate only when useful, with clear responsibilities and non-overlapping implementation ownership. Independent authorized tasks may run in parallel. Confirm DONE and evidence for each direct dependency before starting. Pause dependent work on blockers. Batches require explicit approval. Verify each task before the next.
 - **AG18** Include necessary supporting changes only. Report unrelated improvements as suggestions.
-- **AG19** Diagnose failures before retrying. Escalate persistent or material blockers with evidence, likely cause, attempts, options, recommendation and decision needed.
+- **AG19** Diagnose failures before retrying. Report FAILED for an attempted operation returning an error, UNAVAILABLE only for demonstrably absent capabilities, and NOT ATTEMPTED when no invocation occurred. Identify unknown outcomes explicitly. Distinguish provider requests, tool invocation, permissions, MCP connectivity, environment errors and unknown causes using sanitized evidence. Never invent errors, execution or capabilities.
+  - Retry safe transient failures up to twice after diagnosis. Before repeating writes, verify existing effects against authoritative state. Prevent duplicate edits, commits, pushes, PRs and merges. Preserve valid work and evidence.
+  - Verify consequential operations independently of follow-up commands. Compare full Git SHAs programmatically. Correct false blockers and resume authorized work when resolved. Continue independent work while affected steps remain blocked.
+  - Escalate persistent or material blockers with the affected tool or service, attempted operation, actual sanitized error when available, confirmed or suspected cause, recovery attempts, last verified checkpoint, options, recommendation and decision needed. When manual intervention is required, provide verified activation or reconnection steps and restart requirements, or identify what remains unknown.
+  - Never bypass restrictions or change permissions, credentials or provider configuration without explicit authorization.
 - **AG20** Review the diff, record actual status and recommend the next task. Stop at the approved task or batch boundary.
 
 ## 4. FigCraft and visual implementation
@@ -147,8 +152,8 @@ Authorized routine documentation progress may be committed separately under AG46
 - **AG55** Give a short plan for complex work, updates on meaningful changes, and a recommendation when asking for a decision. Summarize batches once.
 - **AG56** Developers and agents update only assigned `TODO.md` entries: status, evidence, blockers, pending checks and next actions. Only the coordinator updates Current Focus. Authorized routine updates may be committed locally on `docs` after ownership and sync checks. Never force-push progress.
   Respect approved dependencies and priorities. In Plan mode report pending updates. Reconcile them in the next authorized write before dependent work.
-- **AG57** On request, model or session switch, low context, interruption or unresolved blocker, provide a copyable English handover in chat. Aim for 200–400 words.
-  Include phase, task, assignee, scope, completed work, paths, evidence, worktrees, branches, commits, pending edits, blockers, approvals and next action. Request Indonesian replies.
+- **AG57** On request, model or session switch, low context, interruption or unresolved blocker, provide a copyable English handover in chat when possible. Begin with `#Respond in Indonesian`. Aim for 200–400 words.
+  Include phase, task, assignee, scope, completed work, paths, evidence, worktrees, branches, commits, pending edits, blockers and next action. Preserve granted approvals and their boundaries, outstanding approvals, the last verified checkpoint, uncertain operation outcomes and relevant recovery attempts.
 - **AG58** Verify handovers against each relevant branch and diff, the task list and code. Investigate discrepancies before resuming authorized work.
 - **AG59** For documentation changes, only routine progress updates under AG56 are autonomous during approved work. For this guide, specifications, architecture or design system decisions, scope, priorities, dependencies, task structure, new tasks or tracking files, obtain approval and use a temporary linked worktree and review PR (AG39).
   Keep Documentation Root on `docs`. Never point OpenCode at drafts. After review and explicitly authorized integration, synchronize Documentation Root and verify the effective instruction version.
