@@ -12,7 +12,13 @@ import '../../features/roadmap/views/explore_screen.dart';
 import '../../features/roadmap/views/roadmap_overview_screen.dart';
 import '../../features/roadmap/views/roadmap_screen.dart';
 import '../../features/roadmap/views/node_detail_screen.dart';
+import '../../features/learning/views/competency_completion_screen.dart';
 import '../../features/learning/views/learning_material_screen.dart';
+import '../../features/quiz/views/quiz_introduction_screen.dart';
+import '../../features/quiz/views/quiz_question_screen.dart';
+import '../../features/quiz/views/quiz_explanation_screen.dart';
+import '../../features/quiz/views/quiz_result_screen.dart';
+import '../../features/quiz/views/quiz_review_screen.dart';
 import '../../features/understanding/views/understanding_answer_screen.dart';
 import '../../features/understanding/views/submitted_answer_screen.dart';
 import '../../features/understanding/views/understanding_discussion_screen.dart';
@@ -177,6 +183,11 @@ PreviewRegistry createPreviewRegistry() => PreviewRegistry([
           variant: LearningMaterialVariant.privatePublicIp,
         ),
       ),
+      (
+        id: '6553',
+        name: 'Kompetensi selesai',
+        builder: (_) => const CompetencyCompletionScreen(),
+      ),
     ],
   ),
   PreviewCategory(
@@ -202,6 +213,44 @@ PreviewRegistry createPreviewRegistry() => PreviewRegistry([
         id: '6512',
         name: 'Revisi pemahaman',
         builder: (_) => const ReflectionRevisionScreen(),
+      ),
+    ],
+  ),
+  PreviewCategory(
+    id: 'quiz',
+    name: 'Kuis',
+    entries: [
+      (
+        id: '5878',
+        name: 'Persiapan kuis',
+        builder: (_) => const QuizIntroductionScreen(),
+      ),
+      (
+        id: '3867',
+        name: 'Soal kuis',
+        builder: (_) => const QuizQuestionScreen(),
+      ),
+      (
+        id: '6072',
+        name: 'Kuis lulus',
+        builder: (_) =>
+            const QuizResultScreen(variant: QuizResultVariant.passed),
+      ),
+      (
+        id: '6118',
+        name: 'Kuis belum lulus',
+        builder: (_) =>
+            const QuizResultScreen(variant: QuizResultVariant.failed),
+      ),
+      (
+        id: '5950',
+        name: 'Periksa kuis',
+        builder: (_) => const QuizReviewScreen(),
+      ),
+      (
+        id: '6174',
+        name: 'Pembahasan kuis',
+        builder: (_) => const QuizExplanationScreen(),
       ),
     ],
   ),

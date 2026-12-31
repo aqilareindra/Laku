@@ -14,8 +14,16 @@ void main() {
         'roadmap',
         'learning',
         'understanding',
+        'quiz',
       ]);
-      final understanding = categories.last;
+      expect(categories.singleWhere((c) => c.id == 'main').name, 'Layar utama');
+      final entries = categories.expand((c) => c.entries);
+      expect(entries, hasLength(26));
+      expect(entries.where((e) => int.tryParse(e.id) != null), hasLength(25));
+      expect(entries.map((e) => e.id).toSet(), hasLength(26));
+      final understanding = categories.singleWhere(
+        (c) => c.id == 'understanding',
+      );
       expect(understanding.name, 'Uji Pemahaman');
       expect(understanding.entries.map((e) => (e.id, e.name)), [
         ('6289', 'Jawab pertanyaan'),
@@ -23,18 +31,27 @@ void main() {
         ('6471', 'Diskusi jawaban'),
         ('6512', 'Revisi pemahaman'),
       ]);
-      expect(categories.singleWhere((c) => c.id == 'main').name, 'Layar utama');
-      expect(categories.expand((c) => c.entries), hasLength(19));
-      final roadmap = categories.singleWhere((c) => c.id == 'roadmap');
-      expect(roadmap.entries.map((entry) => (entry.id, entry.name)), [
-        ('3852', 'Ikhtisar jalur'),
-        ('3855', 'Peta kompetensi'),
-        ('3858', 'Detail kompetensi'),
+      final quiz = categories.singleWhere((c) => c.id == 'quiz');
+      expect(quiz.name, 'Kuis');
+      expect(quiz.entries.map((e) => (e.id, e.name)), [
+        ('5878', 'Persiapan kuis'),
+        ('3867', 'Soal kuis'),
+        ('6072', 'Kuis lulus'),
+        ('6118', 'Kuis belum lulus'),
+        ('5950', 'Periksa kuis'),
+        ('6174', 'Pembahasan kuis'),
       ]);
       final learning = categories.singleWhere((c) => c.id == 'learning');
       expect(learning.entries.map((entry) => (entry.id, entry.name)), [
         ('3861', 'Materi 60%'),
         ('3864', 'Materi 80%'),
+        ('6553', 'Kompetensi selesai'),
+      ]);
+      final roadmap = categories.singleWhere((c) => c.id == 'roadmap');
+      expect(roadmap.entries.map((entry) => (entry.id, entry.name)), [
+        ('3852', 'Ikhtisar jalur'),
+        ('3855', 'Peta kompetensi'),
+        ('3858', 'Detail kompetensi'),
       ]);
       final design = categories.first;
       expect(design.name, 'Sistem desain');
