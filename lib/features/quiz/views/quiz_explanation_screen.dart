@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/laku_colors.dart';
 import '../../../core/theme/laku_dimensions.dart';
+import '../../../shared/widgets/question_preview.dart';
 import '../widgets/quiz_preview_layout.dart';
 
 /// FigCraft `6174` — Answer Explanation.
@@ -139,7 +140,7 @@ class QuizExplanationScreen extends StatelessWidget {
           ),
         ),
       ],
-      actions: const [QuizNavigationButtons(), SizedBox(height: 4)],
+      actions: const [QuestionButtonPair(), SizedBox(height: 4)],
     );
   }
 }

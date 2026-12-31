@@ -28,6 +28,11 @@ void main() {
     ('6430', 'Lihat Diskusi'),
     ('6471', 'Nadia Putri'),
     ('6512', 'Simpan Revisi'),
+    ('6607', 'Mulai ujian'),
+    ('6677', '42:18'),
+    ('6730', '06:42'),
+    ('6936', 'Sertifikat sudah terbit'),
+    ('6997', 'Prioritas belajar ulang'),
   ]) {
     testWidgets('opens $id independently and returns', (tester) async {
       await tester.pumpWidget(const PreviewGalleryApp());

@@ -4,6 +4,9 @@ import '../../app/main_scaffold.dart';
 import '../../features/auth/views/login_screen.dart';
 import '../../features/auth/views/password_recovery_screen.dart';
 import '../../features/auth/views/register_screen.dart';
+import '../../features/exam/views/exam_result_screen.dart';
+import '../../features/exam/views/exam_review_screen.dart';
+import '../../features/exam/views/exam_screens.dart';
 import '../../features/forum/views/forum_screen.dart';
 import '../../features/home/views/home_screen.dart';
 import '../../features/profile/views/profile_screen.dart';
@@ -272,6 +275,39 @@ PreviewRegistry createPreviewRegistry() => PreviewRegistry([
         id: '6174',
         name: 'Pembahasan kuis',
         builder: (_) => const QuizExplanationScreen(),
+      ),
+    ],
+  ),
+  PreviewCategory(
+    id: 'exam',
+    name: 'Ujian akhir',
+    entries: [
+      (
+        id: '6607',
+        name: 'Persiapan ujian',
+        builder: (_) => const ExamIntroductionScreen(),
+      ),
+      (
+        id: '6677',
+        name: 'Soal ujian',
+        builder: (_) => const ExamQuestionScreen(),
+      ),
+      (
+        id: '6730',
+        name: 'Periksa ujian',
+        builder: (_) => const ExamReviewScreen(),
+      ),
+      (
+        id: '6936',
+        name: 'Ujian lulus',
+        builder: (_) =>
+            const ExamResultScreen(variant: ExamResultVariant.passed),
+      ),
+      (
+        id: '6997',
+        name: 'Ujian belum lulus',
+        builder: (_) =>
+            const ExamResultScreen(variant: ExamResultVariant.failed),
       ),
     ],
   ),
