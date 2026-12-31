@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/laku_dimensions.dart';
 import '../../../shared/widgets/preview_button.dart';
+import '../../../shared/widgets/question_preview.dart';
 import '../widgets/quiz_preview_layout.dart';
 
 /// FigCraft `3867` — Quiz Question.
@@ -71,7 +72,7 @@ class QuizQuestionScreen extends StatelessWidget {
           '192.168.1.300',
           '1.1.1.1',
         ]) ...[
-          _Choice(label: option, selected: option == '8.8.8.8', colors: colors),
+          QuestionChoice(label: option, selected: option == '8.8.8.8'),
           const SizedBox(height: LakuSpacing.s16),
         ],
         const SizedBox(height: LakuSpacing.s8),
@@ -82,73 +83,13 @@ class QuizQuestionScreen extends StatelessWidget {
         ),
       ],
       actions: const [
-        QuizNavigationButtons(),
+        QuestionButtonPair(),
         SizedBox(height: LakuSpacing.s8),
         PreviewButton(
           label: 'Kirim jawaban',
           variant: PreviewButtonVariant.filled,
         ),
       ],
-    );
-  }
-}
-
-class _Choice extends StatelessWidget {
-  const _Choice({
-    required this.label,
-    required this.selected,
-    required this.colors,
-  });
-  final String label;
-  final bool selected;
-  final ColorScheme colors;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      container: true,
-      label: label,
-      selected: selected,
-      enabled: false,
-      inMutuallyExclusiveGroup: true,
-      checked: selected,
-      excludeSemantics: true,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 64),
-        padding: const EdgeInsets.fromLTRB(8, 6, 16, 6),
-        decoration: BoxDecoration(
-          color: selected ? colors.primaryContainer : colors.surface,
-          borderRadius: BorderRadius.circular(LakuRadius.r12),
-          border: Border.all(
-            color: selected ? colors.primary : colors.outlineVariant,
-            width: selected ? 2 : 1,
-          ),
-        ),
-        child: Row(
-          children: [
-            SizedBox.square(
-              dimension: LakuTouchSize.t48,
-              child: Icon(
-                selected
-                    ? Icons.radio_button_checked
-                    : Icons.radio_button_unchecked,
-                color: selected ? colors.primary : colors.outline,
-              ),
-            ),
-            const SizedBox(width: LakuSpacing.s8),
-            Expanded(
-              child: Text(
-                label,
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  color: selected
-                      ? colors.onPrimaryContainer
-                      : colors.onSurface,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

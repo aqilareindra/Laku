@@ -16,12 +16,22 @@ void main() {
         'learning',
         'understanding',
         'quiz',
+        'exam',
       ]);
       expect(categories.singleWhere((c) => c.id == 'main').name, 'Layar utama');
       final entries = categories.expand((c) => c.entries);
-      expect(entries, hasLength(28));
-      expect(entries.where((e) => int.tryParse(e.id) != null), hasLength(27));
-      expect(entries.map((e) => e.id).toSet(), hasLength(28));
+      expect(entries, hasLength(33));
+      expect(entries.where((e) => int.tryParse(e.id) != null), hasLength(32));
+      expect(entries.map((e) => e.id).toSet(), hasLength(33));
+      final exam = categories.singleWhere((c) => c.id == 'exam');
+      expect(exam.name, 'Ujian akhir');
+      expect(exam.entries.map((e) => (e.id, e.name)), [
+        ('6607', 'Persiapan ujian'),
+        ('6677', 'Soal ujian'),
+        ('6730', 'Periksa ujian'),
+        ('6936', 'Ujian lulus'),
+        ('6997', 'Ujian belum lulus'),
+      ]);
       expect(
         categories.singleWhere((c) => c.id == 'project').entries.single.id,
         '8814',

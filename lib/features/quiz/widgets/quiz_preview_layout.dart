@@ -1,40 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/widgets/preview_button.dart';
-
-class QuizNavigationButtons extends StatelessWidget {
-  const QuizNavigationButtons({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    const previous = PreviewButton(
-      label: 'Sebelumnya',
-      horizontalPadding: 12,
-      variant: PreviewButtonVariant.outlined,
-    );
-    const next = PreviewButton(
-      label: 'Berikutnya',
-      horizontalPadding: 12,
-      variant: PreviewButtonVariant.tonal,
-    );
-    return LayoutBuilder(
-      builder: (context, bounds) {
-        if (bounds.maxWidth <
-            16 + 2 * (24 + MediaQuery.textScalerOf(context).scale(88))) {
-          return const Column(children: [previous, SizedBox(height: 8), next]);
-        }
-        return const Row(
-          children: [
-            Expanded(child: previous),
-            SizedBox(width: 16),
-            Expanded(child: next),
-          ],
-        );
-      },
-    );
-  }
-}
-
 class QuizPreviewLayout extends StatelessWidget {
   const QuizPreviewLayout({
     super.key,

@@ -81,6 +81,70 @@ class _MedalPainter extends CustomPainter {
       oldDelegate.withScore != withScore;
 }
 
+class ScoreIndicator extends StatelessWidget {
+  const ScoreIndicator({super.key, required this.score, this.diameter = 116});
+
+  final int score;
+  final double diameter;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Semantics(
+      container: true,
+      label: 'Nilai $score dari 100',
+      excludeSemantics: true,
+      child: SizedBox.square(
+        dimension: diameter,
+        child: Stack(
+          fit: StackFit.expand,
+          alignment: Alignment.center,
+          children: [
+            CircularProgressIndicator(
+              value: score / 100,
+              color: colors.primary,
+              backgroundColor: colors.surfaceContainerHighest,
+              strokeWidth: 8,
+              strokeAlign: CircularProgressIndicator.strokeAlignInside,
+              strokeCap: StrokeCap.butt,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: colors.surface,
+                ),
+              ),
+            ),
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text('$score', style: theme.textTheme.displaySmall),
+                      Text(
+                        '/ 100',
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class XpReward extends StatelessWidget {
   const XpReward(this.label, {super.key});
   final String label;
