@@ -6,19 +6,19 @@ import '../../../shared/widgets/network_router_illustration.dart';
 const _diagramWidth = 358.0;
 const _diagramHeight = 172.0;
 
-Widget _diagramBox(Widget child, {required Color background}) => AspectRatio(
-  aspectRatio: _diagramWidth / _diagramHeight,
+Widget _diagramBox(
+  Widget child, {
+  required Color background,
+  double height = _diagramHeight,
+}) => AspectRatio(
+  aspectRatio: _diagramWidth / height,
   child: ClipRRect(
     borderRadius: BorderRadius.circular(20),
     child: ColoredBox(
       color: background,
       child: FittedBox(
         fit: BoxFit.contain,
-        child: SizedBox(
-          width: _diagramWidth,
-          height: _diagramHeight,
-          child: child,
-        ),
+        child: SizedBox(width: _diagramWidth, height: height, child: child),
       ),
     ),
   ),
@@ -164,22 +164,26 @@ class _Ipv4OctetsContent extends StatelessWidget {
 
 /// FigCraft `Laku/Visual/Local network` (frame 3864): router with two hosts.
 class LocalNetworkDiagram extends StatelessWidget {
-  const LocalNetworkDiagram({super.key});
+  const LocalNetworkDiagram({super.key, this.compact = false});
+
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     return _diagramBox(
       Semantics(
         label: 'Diagram router dengan alamat 192.168.1.10 dan 192.168.1.11',
-        child: const ExcludeSemantics(child: _LocalNetworkContent()),
+        child: ExcludeSemantics(child: _LocalNetworkContent(compact: compact)),
       ),
       background: LakuIllustrationColors.mint,
+      height: compact ? 160 : _diagramHeight,
     );
   }
 }
 
 class _LocalNetworkContent extends StatelessWidget {
-  const _LocalNetworkContent();
+  const _LocalNetworkContent({required this.compact});
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -200,9 +204,10 @@ class _LocalNetworkContent extends StatelessWidget {
           Container(
             width: 44,
             height: 44,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: LakuIllustrationColors.white,
-              shape: BoxShape.circle,
+              shape: compact ? BoxShape.rectangle : BoxShape.circle,
+              borderRadius: compact ? BorderRadius.circular(12) : null,
             ),
             alignment: Alignment.center,
             child: Icon(icon, size: 24, color: const Color(0xFF006B4D)),
@@ -215,7 +220,7 @@ class _LocalNetworkContent extends StatelessWidget {
 
     return Stack(
       children: [
-        const Positioned.fill(child: CustomPaint(painter: _CablePainter())),
+        Positioned.fill(child: CustomPaint(painter: _CablePainter(compact))),
         const Positioned(
           left: 131,
           top: 10,
@@ -247,7 +252,8 @@ class _LocalNetworkContent extends StatelessWidget {
 }
 
 class _CablePainter extends CustomPainter {
-  const _CablePainter();
+  const _CablePainter(this.compact);
+  final bool compact;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -257,6 +263,19 @@ class _CablePainter extends CustomPainter {
       ..strokeWidth = 3
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
+    if (compact) {
+      canvas.drawPath(
+        Path()
+          ..moveTo(63, 93)
+          ..lineTo(63, 74)
+          ..quadraticBezierTo(63, 66, 71, 66)
+          ..lineTo(287, 66)
+          ..quadraticBezierTo(295, 66, 295, 74)
+          ..lineTo(295, 93),
+        paint,
+      );
+      return;
+    }
     final path = Path()
       ..moveTo(63, 108)
       ..cubicTo(63, 80, 90, 66, 120, 68)
@@ -266,5 +285,6 @@ class _CablePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_CablePainter oldDelegate) => false;
+  bool shouldRepaint(_CablePainter oldDelegate) =>
+      compact != oldDelegate.compact;
 }

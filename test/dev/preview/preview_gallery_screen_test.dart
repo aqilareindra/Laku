@@ -49,8 +49,15 @@ void main() {
     ('3858', 'Sedang dipelajari'),
     ('3861', 'Membaca alamat IPv4'),
     ('3864', 'IP privat dan publik'),
+    ('5878', 'Estimasi 15 menit'),
+    ('3867', 'Soal 2 dari 20'),
+    ('5950', 'Belum dijawab'),
+    ('6072', 'Kuis IP Address lulus'),
+    ('6118', 'Kuis IP Address belum lulus'),
+    ('6174', 'Mengapa 192.168.1.10 benar?'),
+    ('6553', 'IP Address selesai'),
   ]) {
-    testWidgets('opens B04 preview $id independently and returns', (
+    testWidgets('opens roadmap or quiz preview $id independently and returns', (
       tester,
     ) async {
       await tester.pumpWidget(const PreviewGalleryApp());
