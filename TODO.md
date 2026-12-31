@@ -5,13 +5,13 @@ v1.1 · 2026-12-27 · Documentation Root
 ## 1. Current Focus
 
 - Active Phase: Phase 1A
-- Active Milestone: M07 (B06)
+- Active Milestone: M08 — Final Exam UI (next; not started)
 - Active Tasks: None.
-- Next Recommended Task: LAKU-030, pending Rei's explicit authorization.
-- Demo First sequence: B05 (M06) closed after PR #15 merged into `develop` as `c178d55`.
+- Next Recommended Task: LAKU-032, pending Rei's explicit authorization.
+- Demo First sequence: B06 complete; M07 closed after [PR #16](https://github.com/aqilareindra/Laku/pull/16) merged into `develop` as `9b11779`.
 - Pending Reviews: Physical TalkBack remains NOT VERIFIED.
-- Blockers: None for B05 closeout.
-- Implementation Approval: B06 LAKU-030 and LAKU-031 remain TODO, unassigned and unauthorized.
+- Blockers: None for B06 closeout.
+- Implementation Approval: B07 (LAKU-032 through LAKU-035) remains TODO, unassigned and unauthorized. No B06 dependency exception remains active.
 - Last Updated: 2026-12-31
 
 M01 closed on 2026-12-29. Both entry points build, gallery isolation is verified, and Rei accepted the sample on device. LAKU-005 and LAKU-006 closed on 2026-12-29 after PR #9 and PR #10 respectively merged into `develop`. M02 closed on 2026-12-29 after Rei accepted all four authentication previews on POCO M7 Pro and PR #11 merged into `develop`.
@@ -23,6 +23,8 @@ M05 closed on 2026-12-30 after PR #13 merged into `develop` as `0eecd4b`. Rei co
 M04 closed on 2026-12-30 after PR #14 merged into `develop` as `863f43b`. LAKU-015 through LAKU-019 are DONE: 23/40 implementation tasks, 18/32 prototype frames (56.25%) and 5/18 milestones complete (M01, M02, M03, M04, M05). The gallery has 19 entries including the theme sample. Phase 1A remains active. B05 (M06, LAKU-024 through LAKU-029) is TODO, unassigned and unauthorized; every subsequent task still requires Rei's explicit authorization. Physical TalkBack remains NOT VERIFIED. The B04-only AG17 exception expired on batch completion.
 
 M06 closed on 2026-12-31 after Rei accepted all seven B05 previews and [PR #15](https://github.com/aqilareindra/Laku/pull/15) merged into `develop` as `c178d55`. LAKU-024 through LAKU-029 are DONE: 29/40 implementation tasks, 25/32 prototype frames (78.13%) and 6/18 milestones complete. The gallery has 26 entries including the theme sample. The B05-only AG17 exception expired on completion.
+
+M07 closed after Rei accepted frames 7560 and 8814, including the 8522 regression, and [PR #16](https://github.com/aqilareindra/Laku/pull/16) merged into `develop` as `9b11779`. LAKU-001 through LAKU-031 are DONE: 31/40 implementation tasks, 27/32 prototype frames (84.38%) and 7/18 milestones complete. The gallery has 28 entries including the theme sample. Phase 1A remains active.
 
 The coordinator assigns tasks and maintains this summary. Rei coordinates until a permanent project manager is assigned. For concurrent assignments, list one row per active task under Active Tasks: `Task ID | Assignee | Status`. Each §5 task entry is authoritative for its status and evidence.
 
@@ -508,21 +510,26 @@ Initial technical checkpoint: analyzer clean, 390 tests passed (exit 0), normal 
 
 #### LAKU-030 — Render Roadmap Completion
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-017
 - References: UF-05, K4 · FigCraft: 7560
 - Accept: Show all required competencies complete and the project action available. Keep exam and certification conditional. Reuse matching map elements.
-- Verify: Inspect completion cues and ensure no automatic exam pass or certificate.
+- Verify: Focused test passed (34), including copy/status, inert actions, semantics and all 32 width/scale combinations. Full suite passed (705 passed, 0 failed, 0 skipped), analyzer clean, and host render captured at `C:\Users\Reindra\AppData\Local\Temp\opencode\B06-render\7560.png`. Compared against FigCraft frame 7560: standalone app bar, completion/progress, project CTA, conditional exam/certificate cards and final roadmap action are present. Rei's grouped physical acceptance on POCO M7 Pro 5G passed: scrolling, Android Back, inert actions, no crash/clipping/overflow. TalkBack remains NOT VERIFIED. Application commit: `45c38b21d823cf48c5cccf71895b70aaccd4ed1b`; [PR #16](https://github.com/aqilareindra/Laku/pull/16) merged into `develop` as `9b11779`.
 
 #### LAKU-031 — Render Available Project Challenge
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
 - Priority: P1
 - Depends on: LAKU-013
 - References: UF-05, L6 · FigCraft: 8814
 - Accept: Reuse Project Home with a checkmark and Mulai Proyek. Preserve the locked preview separately.
-- Verify: Compare both variants with Proyek active and no invented submission screen.
+- Verify: Focused tests passed (36), including locked 8522 regression, available 8814 semantics and inert CTA, and 32 width/scale combinations. Host renders: `C:\Users\Reindra\AppData\Local\Temp\opencode\B06-render\8522.png` and `C:\Users\Reindra\AppData\Local\Temp\opencode\B06-render\8814.png`. Rei explicitly accepted the `Mulai Proyek` CTA below `Tersedia`, the resulting taller hero, and the existing `Icons.router` fallback. The implementation and FigCraft source are unchanged.
+- Physical acceptance: Rei confirmed PASS for 8814 and the 8522 regression on POCO M7 Pro 5G, including scrolling, Android Back and inert actions. No crash, clipping or overflow observed. Physical TalkBack: NOT VERIFIED.
+- Technical evidence: Full `flutter test --no-pub`: 705 passed, 0 failed, 0 skipped; focused B06 regression: 211 passed, 0 failed; analyzer clean. Both debug APK builds succeeded; the preview APK was installed and launched. Registry: 8 categories, 28 unique entries including the theme sample, and 27 unique numeric frame IDs. The normal entry point does not expose the gallery even in debug.
+- Application commit: `45c38b21d823cf48c5cccf71895b70aaccd4ed1b`; [PR #16](https://github.com/aqilareindra/Laku/pull/16) merged into `develop` as `9b11779`. M07 is integrated; B07 remains unauthorized.
 
 ### M08 — Final Exam UI
 
