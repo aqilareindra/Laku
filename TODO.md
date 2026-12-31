@@ -5,14 +5,14 @@ v1.1 · 2026-12-27 · Documentation Root
 ## 1. Current Focus
 
 - Active Phase: Phase 1A
-- Active Milestone: M06 (B05)
-- Active Tasks: None; B05 LAKU-024–LAKU-029 remains TODO, unassigned and unauthorized.
-- Next Recommended Task: LAKU-024 — Render Quiz Introduction (M06, B05), pending explicit task authorization.
-- Demo First sequence: B04 (M04) completed after PR #14 merged into `develop` as `863f43b`. Do not start B05 without explicit authorization.
+- Active Milestone: M07 (B06)
+- Active Tasks: None.
+- Next Recommended Task: LAKU-030, pending Rei's explicit authorization.
+- Demo First sequence: B05 (M06) closed after PR #15 merged into `develop` as `c178d55`.
 - Pending Reviews: Physical TalkBack remains NOT VERIFIED.
-- Blockers: None.
-- Implementation Approval: Rei authorized B04 Stage B on 2026-12-30. M04 is closed; B05 remains unauthorized. Documentation is synchronized on `docs`.
-- Last Updated: 2026-12-30
+- Blockers: None for B05 closeout.
+- Implementation Approval: B06 LAKU-030 and LAKU-031 remain TODO, unassigned and unauthorized.
+- Last Updated: 2026-12-31
 
 M01 closed on 2026-12-29. Both entry points build, gallery isolation is verified, and Rei accepted the sample on device. LAKU-005 and LAKU-006 closed on 2026-12-29 after PR #9 and PR #10 respectively merged into `develop`. M02 closed on 2026-12-29 after Rei accepted all four authentication previews on POCO M7 Pro and PR #11 merged into `develop`.
 
@@ -21,6 +21,8 @@ M03 closed on 2026-12-29 after PR #12 merged into `develop`. Rei confirmed the c
 M05 closed on 2026-12-30 after PR #13 merged into `develop` as `0eecd4b`. Rei confirmed all grouped physical acceptance checks on POCO M7 Pro for LAKU-020 through LAKU-023: independent gallery access, Android Back, keyboard, scrolling, original answer consistency, read-only original during revision, inert actions and no crashes or overflow. LAKU-001 through LAKU-014 and LAKU-020 through LAKU-023 are DONE: 18/40 implementation tasks, 13/32 prototype frames (40.63%) and 4/18 milestones complete (M01, M02, M03, M05). The gallery has 14 entries including the theme sample. Physical TalkBack remains NOT VERIFIED. Phase 1A remains active.
 
 M04 closed on 2026-12-30 after PR #14 merged into `develop` as `863f43b`. LAKU-015 through LAKU-019 are DONE: 23/40 implementation tasks, 18/32 prototype frames (56.25%) and 5/18 milestones complete (M01, M02, M03, M04, M05). The gallery has 19 entries including the theme sample. Phase 1A remains active. B05 (M06, LAKU-024 through LAKU-029) is TODO, unassigned and unauthorized; every subsequent task still requires Rei's explicit authorization. Physical TalkBack remains NOT VERIFIED. The B04-only AG17 exception expired on batch completion.
+
+M06 closed on 2026-12-31 after Rei accepted all seven B05 previews and [PR #15](https://github.com/aqilareindra/Laku/pull/15) merged into `develop` as `c178d55`. LAKU-024 through LAKU-029 are DONE: 29/40 implementation tasks, 25/32 prototype frames (78.13%) and 6/18 milestones complete. The gallery has 26 entries including the theme sample. The B05-only AG17 exception expired on completion.
 
 The coordinator assigns tasks and maintains this summary. Rei coordinates until a permanent project manager is assigned. For concurrent assignments, list one row per active task under Active Tasks: `Task ID | Assignee | Status`. Each §5 task entry is authoritative for its status and evidence.
 
@@ -399,9 +401,15 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 **Exit criteria** — Only the passed result offers an explanation. All seven frames open independently.
 
+**Closed 2026-12-31.** Both exit criteria passed in widget tests and Rei confirmed them on POCO M7 Pro 5G. All six tasks are DONE. Physical TalkBack remains NOT VERIFIED.
+
 #### LAKU-024 — Render Quiz Introduction
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
+- Physical acceptance: Rei accepted this preview on POCO M7 Pro 5G on 2026-12-31, including minor visual and responsive differences. Physical TalkBack remains NOT VERIFIED.
+- Evidence: 5878: 390 x 844 Flutter/FigCraft comparison exposed missing local-network illustration and control styling differences; both actions and the approved time estimate are present.
+- Refinement: 5878 PASS. Added compact 358 x 160 local network diagram, restored filled 5944 and outlined 5946, kept approved "Estimasi 15 menit", 20 questions and threshold 80. Native router details and some label baselines differ by a few dp. Diagram labels scale with the drawing and have a spoken description.
 - Priority: P1
 - Depends on: LAKU-004
 - References: UF-04, L6 · FigCraft: 5878
@@ -410,7 +418,11 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-025 — Render Quiz Question
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
+- Physical acceptance: Rei accepted this preview on POCO M7 Pro 5G on 2026-12-31, including minor visual and responsive differences. Physical TalkBack remains NOT VERIFIED.
+- Evidence: 3867: 390 x 844 Flutter/FigCraft comparison completed. Approved 8.8.8.8 selection and 10% progress; control positions and text differ. Targeted tests: 32 matrix cases plus one capture check before the semantics-only correction; 32 matrix cases passed again. Visual disposition remains open.
+- Recovery 2026-12-31: 3867 PASS at 390 x 844 for the approved fixture. Restored 8 dp action gap, 48 dp radio slots, neutral track and centered primary caption. Flutter with Material Icons and Figtree matches the button positions; caption 2 dp higher. Rei approved 8.8.8.8 selected and 10% (2/20), no correctness cue. Analyzer clean; 35 checks passed including the 32 width/scale cases, semantics, inert selection, target and contrast checks. Flutter's 1x Figtree sampler flagged blended edge pixels on two labels; solid test glyphs and WCAG luminance of actual theme pairs passed. Only grouped physical review remains.
 - Priority: P1
 - Depends on: LAKU-004
 - References: UF-04, L4 · FigCraft: 3867
@@ -419,7 +431,11 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-026 — Render Quiz Review
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
+- Physical acceptance: Rei accepted this preview on POCO M7 Pro 5G on 2026-12-31, including minor visual and responsive differences. Physical TalkBack remains NOT VERIFIED. Rei explicitly accepted the 48 dp tiles and additional non-color cues.
+- Evidence: 5950: draft retained; 390 x 844 comparison flagged differences in indicator presentation and controls. On hold pending LAKU-025 disposition.
+- Revalidated after LAKU-025: 5950 DEVIATION for accessibility. Restored legend, warning, actions and all 20 source states: 5 marked empty, 8/16 marked answered, 13/19 unanswered, 20 current answered, all others including 2 answered (17/3). Tiles use at least 48 dp instead of 46, with extra empty/current symbols. Rei to inspect the visible cues on device.
 - Priority: P1
 - Depends on: LAKU-025
 - References: UF-04, L4 · FigCraft: 5950
@@ -428,7 +444,11 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-027 — Render Quiz Result Variants
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
+- Physical acceptance: Rei accepted this preview on POCO M7 Pro 5G on 2026-12-31, including minor visual and responsive differences. Physical TalkBack remains NOT VERIFIED.
+- Evidence: 6072 and 6118: 390 x 844 comparisons completed; differences remain in illustration and score/summary styling. 34 targeted widget tests passed.
+- Refinement: 6072 PASS. Shared medal and XP treatment, aligned score ring, summary and actions (85/100, 17/3, +100 XP). 6118 PASS. Repositioned native router and 60/100 ring, aligned 12/8 summary, advice and retry/study actions. Minor native glyph and router geometry differences. Widget and semantics checks found no explanation access or answer key on failure.
 - Priority: P1
 - Depends on: LAKU-004
 - References: UF-04, L6 · FigCraft: 6072, 6118
@@ -437,7 +457,11 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-028 — Render Answer Explanation
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
+- Physical acceptance: Rei accepted this preview on POCO M7 Pro 5G on 2026-12-31, including minor visual and responsive differences. Physical TalkBack remains NOT VERIFIED.
+- Evidence: 6174: draft retained; 390 x 844 comparison flagged filter and action styling. Score and approved wrong/correct answers match the fixture. On hold pending LAKU-025 disposition.
+- Revalidated after LAKU-025: 6174 PASS. Restored three wrapping filters, selected Semua, distinct wrong/right labels and icons, explanation panel, text material action and bottom controls. 85/100, question 2, 8.8.8.8 wrong and 192.168.1.10 correct. Text wrapping and baselines vary slightly.
 - Priority: P1
 - Depends on: LAKU-025
 - References: UF-04, L4 · FigCraft: 6174
@@ -446,12 +470,37 @@ Apply AG47–AG53 and [ARCHITECTURE.md](docs/ARCHITECTURE.md) QA7–QA17. Each V
 
 #### LAKU-029 — Render Competency Completion
 
-- Status: TODO
+- Status: DONE
+- Assignee: Rei
+- Physical acceptance: Rei accepted this preview on POCO M7 Pro 5G on 2026-12-31, including minor visual and responsive differences. Physical TalkBack remains NOT VERIFIED.
+- Evidence: 6553: 390 x 844 comparison showed action positions about 9 dp higher and differences in XP styling. Three targeted widget tests passed.
+- Refinement: 6553 PASS. Shared medal, mint +150 XP total, checklist and progress spacing restored. Both controls now 1 dp higher. One static competency, 30% (3/10), no state changes.
 - Priority: P1
 - Depends on: LAKU-004
 - References: UF-04, L6 · FigCraft: 6553
 - Accept: Show one completed competency, its activity list and continue or return controls. No mentor approval or progress mutation.
 - Verify: Check completed items against the source and verify no automatic unlock.
+
+B05 AG17 initial checkpoint: LAKU-026 and LAKU-028 drafts were created and registered before the required LAKU-025 visual comparison. Both drafts were held while the initial visual findings were open. All seven B05 entries opened independently and returned via simulated Android Back.
+
+Initial technical checkpoint: analyzer clean, 390 tests passed (exit 0), normal and preview debug APK builds and POCO preview installation succeeded. Activity launch reported OK; foreground was unconfirmed.
+
+2026-12-31: LAKU-025 recovery above superseded the initial holds before revalidation of LAKU-026 and LAKU-028 under Rei's B05-only AG17 exception. No task is accepted by this exception.
+
+**Updated B05 evidence (2026-12-31, uncommitted on `feat/quiz-completion-ui` at `863f43b`)**
+
+- Compared fresh Flutter captures against all seven FigCraft frames at 390 x 844, inspected 360 x 844 and checked 320 x 568 at 2x on host. Local captures: `Documents/ArtCraft/Agents/FigCraft/B05-refined-v2/`. System bars represented by insets. The two 3867 labels flagged by the initial sampler contained full #475B52 pixels against #F6FBF7 (6.95:1).
+- Format and `flutter analyze --no-pub` passed. `flutter test --no-pub`: 634 passed, exit 0. Includes 224 combinations of seven frames, widths 320/360/390/412/599/600/839/840 and scales 1/1.3/1.5/2, short heights at 320 and 600, text bounds, final actions, inert controls, semantics, Tab, minimum targets and contrast. No integration_test suite present.
+- Gallery: seven categories, 26 unique entries, seven independent B05 opens and simulated Back returns. Normal startup and APK isolation verified. Debug builds exited 0: `lib/main.dart` 165457135 bytes, `lib/main_preview.dart` 165676078 bytes. Preserved as `Laku-B05-refined-normal.apk` and `Laku-B05-refined-preview.apk` in `%LOCALAPPDATA%/Temp/opencode/B05-refined-7c8d2390/`.
+- POCO M7 Pro 5G, Android 16/API 36, about 384 x 853 dp: replacement install succeeded, installed APK hash matched preview. Cold launch OK (exit 0), MainActivity resumed and focused. Laku UI hierarchy showed Kuis and all six quiz entries. Physical acceptance and TalkBack NOT VERIFIED. Rei to check all seven previews including 6553 in Pembelajaran, Back, scrolling, large text, non-color cues, inert controls, pass-only explanation, native illustrations and single completion. M06 remains open.
+
+**B05 acceptance, publication and integration (2026-12-31)**
+
+- Rei accepted all seven B05 previews on POCO M7 Pro 5G: independent gallery access, Android Back, scrolling, reachable final controls, enlarged text, inert controls and native illustrations. No observed crash, clipping or overflow. Only the passed result shows the explanation action. Minor visual and responsive differences, including the 5950 accessibility deviation, were accepted. Physical TalkBack remains NOT VERIFIED.
+- Final format verification: 17 files, zero changes. `flutter analyze --no-pub`: no findings. `flutter test --no-pub`: 634 passed, exit 0, including all 224 responsive combinations. The accepted application source was unchanged; existing normal and preview debug build evidence was reused without rebuilding or reinstalling. No `integration_test` suite exists.
+- LAKU-025 was completed before finalizing LAKU-026 and LAKU-028. The original AG17 sequence was not compliant; the recovery is recorded above. The B05-only exception expired when M06 closed.
+- Application commit [`39dc80df7c672ddee45d44efc27bac0f44a50be7`](https://github.com/aqilareindra/Laku/commit/39dc80df7c672ddee45d44efc27bac0f44a50be7) was pushed normally and verified on `origin/feat/quiz-completion-ui`. Parent and remote `develop`: `863f43b62fde91c9b947c4a6d27a694b14b71cf5`. Diff: 17 application and test files, +2253/-24.
+- Stage B: [PR #15](https://github.com/aqilareindra/Laku/pull/15) merged into `develop` as `c178d55881eaba7e9d3e0bf74bfff80a1d6dc817`. The merge tree `8b7fbcc806906c3fcba9445c282363db9abfb57a` matches the accepted implementation commit `39dc80d`. [Documentation Guard](https://github.com/aqilareindra/Laku/actions/runs/52920748991) passed. Local `develop` was fast-forwarded; existing analyzer, test and debug APK evidence remains applicable.
 
 ### M07 — Roadmap Completion & Project UI
 
